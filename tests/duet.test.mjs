@@ -4,7 +4,7 @@ import {readFileSync,statSync} from "node:fs";
 import vm from "node:vm";
 const dist=new URL("../dist/",import.meta.url);
 const file=name=>readFileSync(new URL('../src/'+name+'.js',dist),"utf8");
-const scripts=["cards","new-cards","beta-cards","expansion","season","spotlight","core","reading","voyage","rail","mail","lexicon","evidence","grading","collections","series","mastery","practice","adventure","study-notes"];
+const scripts=["cards","new-cards","beta-cards","expansion","season","spotlight","core","reading","voyage","rail","mail","lexicon","evidence","grading","collections","series","mastery","practice","adventure","atlas","study-notes"];
 const api=vm.runInNewContext(scripts.map(file).join("\n")+"\n"+file("duet").split("\nsetupDuet();")[0]+`
 function accentPicker(){return "";}
 const state={practice:{},collection:{},alternates:{}};

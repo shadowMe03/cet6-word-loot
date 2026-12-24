@@ -145,22 +145,94 @@ function senseReading(card,pos) {
   const ipa=pos!==card.pos && otherReadings[card.word.toLowerCase()]?.[pos];
   return ipa ? `<span class="other-reading" lang="en">/${ipa}/</span> ` : "";
 }
+
+// All controls stay local to this card, including the copy inside the reveal dialog.
+function fieldPanels(label, groups, className) {
+  const items=groups.filter(([,html])=>html);
+  if(!items.length)return "";
+  return `<section class="field-panels ${className}" aria-label="${label}">
+    <div class="field-tabs" role="group" aria-label="${label}">${items.map(([name],i)=>
+    `<button type="button" data-field="${i}" aria-pressed="${i===0}">${name}</button>`).join("")}</div>
+    ${items.map(([name,html],i)=>`<div class="field-pane" data-pane="${i}" aria-label="${name}" role="region"${i?" hidden":""}>${html}</div>`).join("")}
+    </section>`;
+}
+const alternateUS={1361:"roʊ",2430:"əbˈdʒɛkt",2440:"ˈædrɛs",2686:"lɛd",4359:"pərˈmɪt"};
+function wordSounds(card){
+  const us=card.audio==="sense"&&alternateUS[card.id] || wordAtlas[card.id][0];
+  const current=typeof pronunciationAccent==="string"?pronunciationAccent:"us";
+  return `<div class="sound-pair" role="group" aria-label="选择口音并播放">${[["us","美",`/${us}/`],["gb","英",card.ipa]].map(([key,label,ipa])=>
+    `<button type="button" data-say="${card.id}" data-listen-accent="${key}" data-edition="${Number(card.audio==="sense")}" aria-pressed="${key===current}" aria-label="${label}式发音 ${card.word} ${ipa}">
+      <b>${label}${ico("sound")}</b><span lang="en">${ipa}</span></button>`).join("")}</div>`;
+}
+function examStrip(card) {
+  const {hits,months,level,length}=card.rating;
+  const freq=hits===null?"词频样本未收录":`六级样本 <b>${hits}</b> 次 · ${months} 个考月`;
+  return `<details class="exam-strip"><summary><span>${ico("book")}${freq}</span><span>${level||length+" 个字母"}</span></summary>
+    <p>2020–2025 年 35 套六级真题样本，按词头统计，不区分词义。${hits===null?"未收录不代表没有考过。":""}${level?"难度参考 CEFR "+level+"。":""}</p></details>`;
+}
 function meaningsPanel(card) {
   const rest=classifySenses(card);
-  const rows=rest.map(([pos,words])=>`<div class="other-gloss"><i lang="en">${pos}</i><span>${senseReading(card,pos)}${words.join("；")}</span></div>`).join("");
-  const many=rest.length>3 || rest.reduce((n,[,v])=>n+v.join("；").length,0)>56;
-  return `<section class="sense-list" aria-label="单词释义">
-    <div class="primary-gloss"><span class="sense-flag">本图义</span><i lang="en">${card.pos}</i><strong>${card.meaning}</strong></div>
-    ${many?`<details class="full-gloss"><summary>其他词义</summary>${rows}</details>`:rows}
-  </section>`;
+  const line=([pos,words])=>`<div class="other-gloss"><i lang="en">${pos}</i><span>${senseReading(card,pos)}${words}</span></div>`;
+  const rows=rest.map(([pos,words])=>line([pos,words.join("；")])).join("");
+  const focus=wordAtlas[card.id][7];
+  const flag=`<div class="primary-gloss"><span class="sense-flag">本图义</span><i lang="en">${card.pos}</i><strong>${card.meaning}</strong></div>`;
+  if(!focus.length&&!rows)return `<section class="sense-list" aria-label="单词释义">${flag}</section>`;
+  // Keep the pictured sense visible while selecting other meanings.
+  if(!focus.length)return `<section class="sense-list" aria-label="单词释义">${flag}<details class="full-gloss"><summary>全部释义</summary>${rows}</details></section>`;
+  return `<section class="sense-list" aria-label="单词释义">${flag}${fieldPanels("释义范围",[
+    ["全部释义",rows||'<small>本词条收录了上方这一义。</small>'],
+    ["六级参考义",focus.map(line).join("")+'<small>选自 CET6_2 参考词表</small>']
+    ],"sense-panes")}</section>`;
 }
+function memoryCue(card,alternate) {
+  const cue=wordAtlas[card.id][6];
+  let label="画面联想",content="";
+  if(typeof cue==="string"){
+    content=cue;label="联想助记";
+    if(card.word==="characterize"){
+      label="构词助记";
+      content=`<span class="word-parts"><b>character</b> 特征 <em>+</em> <b>-ize</b> 动词后缀</span>红屋顶是这座村庄的标志。说「某地以……为特征」时，试试 <b>be characterized by</b>。`;
+    }
+  }else if(cue){
+    const [base,meaning,ending]=cue;
+    label="构词联想";
+    content=`<b>${base}</b>（${meaning}）<em>→</em> <b>${card.word.slice(0,-ending.length)}<u>${card.word.slice(-ending.length)}</u></b>（${card.meaning.split("；")[0]}）`;
+  }else if(!alternate){
+    content=`${card.art.replace(/[。.]$/,"")}。<span class="cue-tail">试着用 <b>${card.word}</b> 描述这一幕。</span>`;
+  }else{
+    label="搭配回想";
+    content=`看着异画想一想，「${card.phraseZh}」用英语怎么说？<details><summary>核对搭配</summary><b>${card.phrase}</b></details>`;
+  }
+  return `<aside class="memory-cue"><h4>${label}</h4><div>${content}</div></aside>`;
+}
+function termRows(rows){
+  return rows.map(([word,pos,meaning])=>`<div class="term-row"><b lang="en">${word}</b><i>${pos}</i><span>${meaning}</span></div>`).join("");
+}
+function noteExtensions(card,alternate){
+  const [,definitions,,family,synonyms,neighbors]=wordAtlas[card.id];
+  const lines=definitions.map(([pos,text])=>`<div class="term-row" lang="en"><i>${pos}</i><span>${text}</span></div>`).join("");
+  const near=neighbors.map(id=>cards.get(id)).filter(Boolean);
+  const contrast=typeof contrasts!=="undefined"&&contrasts.find(([a,b])=>[a,b].includes(card.word.toLowerCase()));
+  const contrastWord=contrast&&cardsBySpelling.get(contrast[0]===card.word.toLowerCase()?contrast[1]:contrast[0]);
+  if(contrastWord&&!near.includes(contrastWord))near.unshift(contrastWord);
+  const similar=(contrast?`<p class="contrast-text">${contrast[2]}</p>`:"")+termRows(near.map(c=>[c.word,c.pos,c.meaning]));
+  return fieldPanels("词汇拓展",[
+    ["词组搭配",phraseList(card,alternate)],
+    ["关联词",termRows(family)],
+    ["词形变化",inflections(card)],
+    ["英文释义",`<small>词典选义 · 可能包含其他用法</small>${lines}`],
+    ["近义词",synonyms.length?termRows(synonyms)+"<small>只在部分语境中意思相近</small>":""],
+    [contrast?"易混词":"形近词",similar]
+  ],"word-extras");
+}
+const cardsBySpelling=new Map(CARDS.map(c=>[c.word.toLowerCase(),c]));
 function phraseList(card,alternate) {
   const pairs=[[card.phrase,card.phraseZh]];
   if (alternatePrints[card.id]?.sense) {
     const opposite=printCard(cards.get(card.id), !alternate);
     pairs.push([opposite.phrase,opposite.phraseZh]);
   }
-  pairs.push(...(phraseContrasts[card.word.toLowerCase()]||[]));
+  pairs.push(...(phraseContrasts[card.word.toLowerCase()]||[]),...wordAtlas[card.id][2]);
   const seen=new Set();
   const lines=pairs.filter(([s,t])=>{
     if (!s||!t||seen.has(s.toLowerCase())) return false;
@@ -168,7 +240,7 @@ function phraseList(card,alternate) {
     return true;
   });
   return `<section class="phrase-bank" aria-label="常用搭配">
-    <h4>${ico("book")}常用搭配</h4>
+
     ${lines.map(([s,t])=>`<div class="phrase-pair"><span lang="en">${s}</span><span>${t}</span></div>`).join("")}
     ${!lines.length && card.definition?`<div lang="en">${card.definition}</div>`:""}
   </section>`;
@@ -181,9 +253,9 @@ function inflections(card) {
     rows.get(form).push(formLabels[tag]);
   }
   if (!rows.size) return "";
-  return `<details class="inflections"><summary>词形变化</summary>
+  return `<div class="inflections">
     <dl>${[...rows].map(([form,tags])=>`<div><dt>${tags.join(" / ")}</dt><dd lang="en">${form}</dd></div>`).join("")}</dl>
-  </details>`;
+  </div>`;
 }
 function sceneNote(card) {
   const item=contextItem(card);
@@ -200,17 +272,17 @@ function studyNotes(card,alternate,manual) {
   return `<div class="note-head">
     <div class="note-title">
       <div class="note-word"><h3 lang="en" class="${card.word.length>=15?"longest":card.word.length>=11?"long":""}">${card.word}</h3>
-        <button class="card-icon-btn" type="button" data-say="${card.id}" data-edition="${card.audio==="sense"?1:0}" aria-label="朗读 ${card.word}">${ico("sound")}</button>
       </div>
-      <div class="note-accent"><span lang="en" class="word-ipa">${card.ipa}</span>${accentPicker(card.id,manual)}</div>
+      ${wordSounds(card)}
     </div>
     <button type="button" data-flip aria-label="返回正面" class="picture-return">${cardImage(card,true,alternate)}<span>${ico("switch")} 正面</span></button>
   </div>
+  <div class="sample-row">${examStrip(card)}<span class="voice-source" data-word-voice="${card.id}">${typeof wordVoiceLabel==="function"?wordVoiceLabel(card.id):""}</span></div>
   ${meaningsPanel(card)}
   ${spellingNote(card)}
   ${sceneNote(card)}
-  ${phraseList(card,alternate)}
-  ${inflections(card)}`;
+  ${memoryCue(card,alternate)}
+  ${noteExtensions(card,alternate)}`;
 }
 
 // Build once on first search. A student can look up a form or phrase even
@@ -224,7 +296,7 @@ function matchesStudyWord(card,query) {
     const sense=edition?.sense;
     const phrases=phraseContrasts[card.word.toLowerCase()] || [];
     const fields=[card.word,spellingsByWord.get(card.word.toLowerCase()),card.meaning,card.phrase,card.phraseZh,contextItem(card).answer,
-      ...Object.values(meanings),...Object.values(forms),...phrases.flat(),
+      ...Object.values(meanings),...Object.values(forms),...phrases.flat(),...wordAtlas[card.id][2].flat(),
       sense?.meaning,sense?.phrase,sense?.phraseZh,sense?.answer,card.meme,edition?.meme,edition?.title];
     albumSearchText.set(card.id,normalizedAnswer(fields.filter(Boolean).join("\n")));
   }

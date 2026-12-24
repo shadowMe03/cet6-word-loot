@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 
-const files=['cards','new-cards','beta-cards','expansion','season','spotlight','core','reading','voyage','rail','mail','lexicon','evidence','grading','collections','series','mastery','practice','adventure','study-notes'];
+const files=['cards','new-cards','beta-cards','expansion','season','spotlight','core','reading','voyage','rail','mail','lexicon','evidence','grading','collections','series','mastery','practice','adventure','atlas','study-notes'];
 const {CARDS,alternatePrints,matchesStudyWord,studyNotes,printCard,contextItem,classifySenses,lexicon,previousBacks,packStats,series,state} =
   runInNewContext(files.map(file=>readFileSync(new URL('../src/'+file+'.js',import.meta.url),'utf8')).join('\n')+`
     const cards=new Map(CARDS.map(c=>[c.id,c])),state={collection:{},alternates:{},practice:{}};
@@ -62,4 +62,32 @@ test('album search finds verb forms, secondary glosses, contrast phrases and alt
   for(const q of ['clasped','扣环','项链搭扣','necklace clasp']) assert.ok(matchesStudyWord(word('clasp'),q));
   assert.ok(matchesStudyWord(word('bank'),'river bank'));
   assert.ok(!matchesStudyWord(word('clasp'),'river bank'));
+});
+
+test('every headword has both pronunciations, a dictionary definition of the same part of speech and a study cue',()=>{
+  for(const c of CARDS){
+    const html=studyNotes(c,false,false);
+    assert.match(html,/data-listen-accent="us"[^>]+aria-label="美式发音 [^"]+ \/.+\//,c.word);
+    assert.ok(html.includes("英式发音 "+c.word+" "+c.ipa),c.word);
+    assert.ok(html.includes('aria-label="英文释义"')&&html.includes('class="memory-cue"'),c.word);
+    const first=html.split('词典选义')[1].match(/<i>([^<]+)<\/i><span>([^<]+)<\/span>/);
+    assert.equal(first?.[1],c.pos,c.word);
+    assert.ok(first[2].trim().length>=4,c.word);
+    assert.ok(!html.includes("null</")&&!html.includes("NaN"),c.word);
+    assert.equal((html.match(/data-pane=/g)||[]).length,(html.match(/data-field=/g)||[]).length,c.word);
+  }
+});
+test('characterize separates the sample frequency from reference meanings and covers all six extensions',()=>{
+  const c=word('characterize'),html=studyNotes(c,false,false);
+  for(const phrase of ["characterization","be characterized by","构词助记","-ize","六级参考义","近义词","形近词","characterizing","词组搭配","英文释义","关联词","词形变化","2020–2025"]) assert.ok(html.includes(phrase),phrase);
+  assert.ok(html.includes("六级样本 <b>"+c.rating.hits+"</b> 次"));
+  assert.ok(matchesStudyWord(c,"be characterized by"));
+  assert.ok(!studyNotes(word("clasp"),false,false).includes('样本 <b>0'));
+});
+test('heteronyms switch accent hints with their illustration',()=>{
+  for(const [w,us,alt] of [["row","raʊ","roʊ"],["lead","lid","lɛd"],["permit","ˈpɝmɪt","pərˈmɪt"],["object","ˈɑbdʒɛkt","əbˈdʒɛkt"]]){
+    const c=word(w);
+    assert.ok(studyNotes(c,false,false).includes("美式发音 "+w+" /"+us+"/"));
+    assert.ok(studyNotes(printCard(c,true),true,false).includes("美式发音 "+w+" /"+alt+"/"));
+  }
 });

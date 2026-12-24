@@ -345,7 +345,7 @@ function wordCard(baseCard, animated = false, alternate = false) {
       ${masteryPanel(card.id, alternate)}
       <div class="notes-meta">
         <div class="edition-ribbon">${printLabel(level)}<small>该词义 ×${copies}${copies >= 5 ? " · 已降权" : ""}</small></div>
-        <p class="rating-line">${ratingLine(baseCard.rating)}</p>
+        <p class="rating-line">${baseCard.rating.length} 个字母 · ${baseCard.rating.level?"难度参考 "+baseCard.rating.level:"按拼写估算难度"}</p>
       </div>
       <div class="word-actions">
         <a class="text-btn beta-link" href="${feedbackUrl("card",card.id,null,alternate)}" target="_blank" rel="noopener">反馈这张词卡</a>
@@ -576,14 +576,20 @@ function accentPicker(id, manual = false) {
 
 document.addEventListener("change", (event) => {
   if (!event.target.matches("[data-pronunciation-accent]")) return;
+  selectAccent(event.target.value);
+});
+function selectAccent(accent){
   stopPronunciation();
-  pronunciationAccent = event.target.value === "gb" ? "gb" : "us";
+  pronunciationAccent = accent === "gb" ? "gb" : "us";
+  for (const button of document.querySelectorAll("[data-listen-accent]")){
+    button.setAttribute("aria-pressed",String(button.dataset.listenAccent===pronunciationAccent));
+  }
   rememberPreference("cet6-pronunciation-accent", pronunciationAccent);
   for (const select of document.querySelectorAll("[data-pronunciation-accent]")) select.value = pronunciationAccent;
   for (const label of document.querySelectorAll("[data-word-voice]")) {
     label.textContent = wordVoiceLabel(Number(label.dataset.wordVoice));
   }
-});
+}
 
 function playPronunciation(button, accent = pronunciationAccent) {
   const card = cards.get(Number(button.dataset.say));
@@ -602,8 +608,10 @@ function playPronunciation(button, accent = pronunciationAccent) {
   else pronunciation.currentTime = 0;
   pronunciation.play().catch((error) => {
     if (error.name === "AbortError" || request !== playRequest) return;
-    button.dataset.playLabel = button.textContent;
-    button.textContent = "重试播放";
+    if(!button.dataset.listenAccent){
+      button.dataset.playLabel = button.textContent;
+      button.textContent = "重试播放";
+    }
     announce("发音播放失败，请再试一次。");
   });
 }
@@ -612,6 +620,12 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
   const { page, draw, card, filter, close, favorite, say, trainCard } = button.dataset;
+  if (button.hasAttribute("data-field")){
+    const group=button.closest(".field-panels");
+    for(const tab of group.querySelectorAll("[data-field]"))tab.setAttribute("aria-pressed",String(tab===button));
+    for(const panel of group.querySelectorAll("[data-pane]"))panel.hidden=panel.dataset.pane!==button.dataset.field;
+    return;
+  }
   if (button.hasAttribute("data-translation")) {
     const line=button.closest(".example-note").querySelector(".sentence-zh");
     line.hidden=!line.hidden;
@@ -660,6 +674,7 @@ document.addEventListener("click", (event) => {
   } else if (favorite) {
     updateProgress(() => toggleFavorite(button));
   } else if (say) {
+    if(button.dataset.listenAccent)selectAccent(button.dataset.listenAccent);
     playPronunciation(button);
   } else if (trainCard) {
     const word = cards.get(Number(trainCard));
@@ -739,3 +754,25 @@ initPractice();
 renderPage();
 document.body.classList.remove("loading");
 byId("loading-status").remove();
+
+// Shared links open a preview without claiming the card or changing study progress.
+window.addEventListener("DOMContentLoaded",()=>{
+  const url=new URL(location.href);
+  const word=url.searchParams.get("word");
+  const entry=word&&cardsBySpelling.get(word.trim().toLowerCase());
+  if(!entry || url.hash!=="#album" || document.querySelector("dialog[open]"))return;
+  showCard(entry.id);
+  const card=byId("card-slot").querySelector(".word-card");
+  card.classList.add("flipped");
+  for(const face of card.querySelectorAll(".face")){
+    face.inert=face.classList.contains("front");
+    face.setAttribute("aria-hidden",String(face.inert));
+  }
+  cardDialog.scrollTop=0;
+  card.querySelector(".back [data-flip]").focus({preventScroll:true});
+  cardDialog.addEventListener("close",()=>{
+    const here=new URL(location.href);
+    here.searchParams.delete("word");
+    history.replaceState(history.state,"",here);
+  },{once:true});
+},{once:true});

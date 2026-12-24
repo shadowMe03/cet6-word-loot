@@ -4,7 +4,7 @@ import { test } from "node:test";
 import vm from "node:vm";
 
 const src = file => readFileSync(new URL("../src/" + file + ".js", import.meta.url),"utf8");
-const names = ["cards","new-cards","beta-cards","expansion","season","spotlight","core","reading","voyage","rail","mail","lexicon","evidence","grading","collections","series","mastery","practice","adventure","study-notes"];
+const names = ["cards","new-cards","beta-cards","expansion","season","spotlight","core","reading","voyage","rail","mail","lexicon","evidence","grading","collections","series","mastery","practice","adventure","atlas","study-notes"];
 const app = src("app");
 const run = vm.createContext({});
 const data = names.map(src).join("\n");
