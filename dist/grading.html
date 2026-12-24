@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稀有度说明 · 词卡补给站</title>
+<style>
+body{max-width:44rem;margin:2rem auto;padding:0 1rem 2rem;background:#0c1124;color:#e3eaff;font:1rem/1.75 system-ui,sans-serif}a{color:#ffda81}h1,h2{line-height:1.4}h2{font-size:1.18rem;margin-top:2rem}pre{white-space:pre-wrap;font-size:.8rem}aside{background:#232c4c;color:#fff2c1;padding:.8rem 1rem;border-radius:.4rem}li{margin:.7rem 0}summary{cursor:pointer}
+</style></head>
+<body>
+<a href="index.html">← 回到开包页</a>
+<h1>词卡稀有度怎么定？</h1>
+<aside>一张卡有两种等级。C 到 SSR 表示单词的稀有度。Lv.1 到 Lv.4 记录你的学习进度，答对练习、按时复习就能升级。</aside>
+<p>我们优先把较常考、较有挑战的长词放在高稀有度。短词和在样本里很少出现的词一般会降低一档或几档。同一单词的不同画面沿用相同的稀有度。</p>
+<h2>三个评分依据</h2>
+<ul>
+<li><b>真题词频</b>　参考 2020 至 2025 年 35 套六级真题的第三方词频表，按词头匹配。出现次数越多、跨越的考试月份越多，分值越高。词库共有 6800 个独立词头，其中 4000 个在表中有记录。未收录可能源于筛选或样本缺失，不能据此认定未考过。</li>
+<li><b>学习难度</b>　优先参考相同词性下的 CEFR-J 或 Octanove 分级，其次参考该词头已有的最低等级。无分级时按连续元音字母组数估算拼写难度。这个参考值适用于词头，具体词义的难度可能不同。</li>
+<li><b>单词长度</b>　以 6 个字母为基准，每短 1 个字母减 3 分，每长 1 个加 3 分，最多加 14 分。</li>
+</ul>
+<p>练习页的“真题高频词”要求样本里累计出现至少 5 次，覆盖至少 3 个不同考月。词频是试卷文本中的出现次数，包含词形归并，并非作为考点的次数或下次考试的命中概率。</p>
+<details><summary>查看计分细则</summary>
+<p>词频分取 8 × log₂(1 + 次数) + 1.65 × 考月数，四舍五入后最高 50 分，未收录取 10 分。难度分从 A1 到 C2 每级 6 分，依次为 6 至 36 分。拼写估算取 14 + 4 × 元音组数，最高 32 分。</p>
+<p>合计低于 39 分为 C，39 至 50 分为 R，51 分起为 SR。SSR 需同时满足总分至少 60、难度至少 18 分、至少 6 个字母且在样本中出现至少 3 次。分值和阈值均为本站的设计。</p></details>
+<h2>数据来源</h2>
+<p><a href="https://github.com/wangjiuyi543-ui/cet6-vocabulary">CET-6 Vocabulary</a> · 仅提取匹配词头的出现次数和考月数。<br>
+<a href="https://github.com/openlanguageprofiles/olp-en-cefrj">Open Language Profiles</a> · The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html on 1/20/2020. © Tono Laboratory, TUFS.<br>
+Octanove Labs, Octanove Vocabulary Profile C1/C2 v1.0。筛选并按词头与词性匹配的 C1/C2 数据沿用 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。<a href="evidence.js">查看所用数据</a></p>
+<details><summary>词频表许可</summary><pre>
+MIT License
+
+Copyright (c) 2026 wangjiuyi543-ui
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></body></html>

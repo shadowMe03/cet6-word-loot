@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="description" content="6800 个英语词头，15 款像素卡包。读例句选场景，练习拼写与听力。">
+  <title>词卡补给站 · CET-6</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="{{css}}">
+  <link rel="preload" as="image" href="assets/mailbay.webp">
+  <script src="{{js}}" defer></script>
+</head>
+<body class="loading">
+  <div id="loading-status" role="status"><div>正在加载词卡…<a class="load-retry" href="./">加载较慢？重新载入</a></div></div>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none">
+  <symbol id="px-brand" viewBox="0 0 20 20">
+    <g shape-rendering="crispEdges">
+      <path fill="#11132e" d="M6 0h8v1h1v3h3v1h2v5h-1v5h-1v3h-3v2H5v-2H2v-3H1v-5H0V5h2V4h3V1h1z"/>
+      <path fill="#269bbd" d="M1 6h2V5h3v12H3v-3H2V9H1z"/>
+      <path fill="#73fafb" d="M1 6h2V5h2v2H2v2H1zm1 3h1v4H2zm1 4h1v3H3z"/>
+      <path fill="#3166ba" d="M3 8h2v8H4v-4H3z"/>
+      <path fill="#9561e3" d="M14 5h3v1h2v3h-1v5h-1v3h-3z"/>
+      <path fill="#edb3ff" d="M15 5h2v1h2v3h-1V7h-3zm2 4h1v4h-1zm-1 4h1v3h-1z"/>
+      <path fill="#543494" d="M15 8h2v4h-1v4h-1z"/>
+      <path fill="#302143" d="M5 3h10v15H5z"/>
+      <path fill="#db702e" d="M6 1h8v18H6zm-1 1h10v15H5z"/>
+      <path fill="#ffca54" d="M6 1h8v17H6zm-1 1h10v14H5z"/>
+      <path fill="#fff4bf" d="M6 1h8v1H6zM5 2h1v13H5zm9 1h1v3h-1z"/>
+      <path fill="#af542c" d="M6 3h8v13H6z"/>
+      <path fill="#41236e" d="M6 3h8v12H6z"/>
+      <path fill="#6535a0" d="M7 4h6v9H7z"/>
+      <path fill="#ffa830" d="M9 6h2v2h1v1h2v2h-2v1h-1v2H9v-2H8v-1H6V9h2V8h1z"/>
+      <path fill="#ffdf52" d="M9 5h2v2h1v1h2v2h-2v1h-1v2H9v-2H8v-1H6V8h2V7h1z"/>
+      <path fill="#fff9cf" d="M9 7h2v4H9zm-1 1h4v2H8zM6 3h1v1H6zm7 0h1v1h-1zm-7 11h1v1H6zm7 0h1v1h-1zM7 16h6v1H7z"/>
+    </g>
+  </symbol>
+  <symbol id="px-pack" viewBox="0 0 16 16">
+    <g shape-rendering="crispEdges" fill="currentColor">
+      <path opacity=".28" d="M3 3h10v12H3zM2 4h12v1H2z"/>
+      <path d="M2 1h2v1h2V1h1v1h2V1h1v1h2V1h2v3H2zm1 4h2v7H3zm8 0h2v7h-2zM2 13h12v2H2zm5-7h2v1h1v2H9v1H7V9H6V7h1z"/>
+    </g>
+  </symbol>
+  <symbol id="px-book" viewBox="0 0 16 16">
+    <g shape-rendering="crispEdges" fill="currentColor">
+      <path opacity=".27" d="M2 4h4v1h4V4h4v9h-4v1H6v-1H2z"/>
+      <path d="M1 2h5v1h1v1h2V3h1V2h5v11h-5v1H9v1H7v-1H6v-1H1zm2 2v7h3v1h1V5H6V4zm10 0h-3v1H9v7h1v-1h3z" fill-rule="evenodd"/>
+      <path d="M4 6h2v1H4zm6 0h2v1h-2zM4 8h2v1H4zm6 0h2v1h-2z"/>
+    </g>
+  </symbol>
+  <symbol id="px-study" viewBox="0 0 16 16">
+    <g shape-rendering="crispEdges" fill="currentColor">
+      <path opacity=".26" d="M2 7h12v5h-2v1h-2v1H6v-1H4v-1H2z"/>
+      <path d="M6 2h4v1h2v1h2v1h2v2h-1v4h1v2h-3v-2h1V7h-2v1h-2v1H6V8H4V7H2V6H0V5h2V4h2V3h2zM3 9h2v1h2v1h2v-1h2V9h1v3h-2v1H6v-1H4v-1H3z"/>
+    </g>
+  </symbol>
+  <symbol id="px-history" viewBox="0 0 16 16">
+    <g shape-rendering="crispEdges" fill="currentColor">
+      <path opacity=".24" d="M5 3h6v1h2v2h1v5h-2v2h-2v1H6v-1H4v-2H3V6h2z"/>
+      <path d="M6 1h5v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H6v-1H4v-1H3v-2h2v1h1v1h5v-1h1v-1h1V5h-1V4h-1V3H6v1H5v1H4v1h2v2H0V2h2v2h1V3h1V2h2zm1 4h2v3h1v1h1v2H9v-1H8V9H7z"/>
+    </g>
+  </symbol>
+  <symbol id="px-star" viewBox="0 0 16 16">
+    <path fill="currentColor" shape-rendering="crispEdges" d="M7 1h2v2h1v2h5v2h-1v1h-1v1h-1v3h1v3h-2v-1H9v-1H7v1H5v1H3v-3h1V9H3V8H2V7H1V5h5V3h1z"/>
+  </symbol>
+  <symbol id="px-sound" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M1 5h3V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H1zm8 0h1v1h1v4h-1v1H9zm2-3h2v1h1v2h1v6h-1v2h-1v1h-2v-2h1v-2h1V6h-1V4h-1z"/>
+  </symbol>
+  <symbol id="px-mute" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M1 5h3V4h1V3h1V2h2v12H6v-1H5v-1H4v-1H1zm8 0h2v1h2V5h2v2h-1v2h1v2h-2v-1h-2v1H9V9h1V7H9z"/>
+  </symbol>
+  <symbol id="px-ear" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M5 1h6v1h2v2h1v4h-1v2h-2v2h-1v2H9v1H5v-1H4v-1H3v-2h2v1h1v1h2v-2h1V9h2V8h1V4h-1V3H5v1H4v3H2V4h1V2h2zm1 4h4v3H8V7H7v1h1v2H6V9H5V6h1z"/>
+  </symbol>
+  <symbol id="px-bolt" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M7 1h6v1h-1v1h-1v2h-1v1h4v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H4v-2h1v-2h1v-1H2V9h1V7h1V6h1V4h1V3h1z"/>
+  </symbol>
+  <symbol id="px-lock" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" d="M6 1h4v1h2v5h1v1h1v6h-1v1H3v-1H2V8h1V7h1V2h2zm0 2v4h4V3zm1 6v4h2V9z"/>
+  </symbol>
+  <symbol id="px-switch" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M10 1h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2V7h1V6H2V4h9V3h-1zM6 15H4v-1H3v-1H2v-1H1v-2h1V9h1V8h1V7h2v2H5v1h9v2H5v1h1z"/>
+  </symbol>
+  <symbol id="px-grid" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M2 1h5v6H1V2h1zm7 0h5v1h1v5H9zM1 9h6v6H2v-1H1zm8 0h6v5h-1v1H9z"/>
+  </symbol>
+  <symbol id="px-left" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M9 2h3v2h-2v2H8v1H7v2h1v1h2v2h2v2H9v-1H7v-2H5v-1H4V6h1V5h2V3h2z"/>
+  </symbol>
+  <symbol id="px-right" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" d="M7 2H4v2h2v2h2v1h1v2H8v1H6v2H4v2h3v-1h2v-2h2v-1h1V6h-1V5H9V3H7z"/>
+  </symbol>
+  <symbol id="px-help" viewBox="0 0 16 16">
+    <path shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" d="M5 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H5v-1H3v-1H2v-1H1v-2H0V5h1V3h1V2h1V1h2zm0 2v1H3v2H2v6h1v2h2v1h6v-1h2v-2h1V5h-1V3h-2V2zm1 2h4v1h1v3h-1v1H9v1H7V8h1V7h1V6H7v1H5V5h1zm1 7h2v2H7z"/>
+  </symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="frame header-inner">
+      <button type="button" class="brand" data-page="home" aria-label="词卡补给站首页">
+        <svg class="px" aria-hidden="true"><use href="#px-brand"></use></svg>
+        <span class="brand-text"><strong>词卡补给站</strong><span class="pixel">WORD LOOT</span></span>
+      </button>
+      <nav aria-label="主导航">
+        <button type="button" class="nav-btn" data-page="home" aria-current="page"><svg class="px" aria-hidden="true"><use href="#px-pack"></use></svg>开包</button>
+        <button type="button" class="nav-btn" data-page="album"><svg class="px" aria-hidden="true"><use href="#px-book"></use></svg>图鉴</button>
+        <button type="button" class="nav-btn" data-page="practice"><svg class="px" aria-hidden="true"><use href="#px-study"></use></svg>练习</button>
+        <button type="button" class="nav-btn" data-page="town" aria-label="记忆小镇"><svg class="px" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M7 1h2v2h2v2h2v2h2v2h-2v6H3V9H1V7h2V5h2V3h2zm0 9v4h2v-4z"/></svg>小镇</button>
+        <button type="button" class="nav-btn" data-page="profile" aria-label="学习档案"><svg class="px" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M2 1h12v14H2zm2 2v10h8V3zM7 4h2v1h1v2H9v1H7V7H6V5h1zM5 10h1V9h4v1h1v2H5z"/></svg>档案</button>
+        <button type="button" class="nav-btn" data-page="history" aria-label="开包记录"><svg class="px" aria-hidden="true"><use href="#px-history"></use></svg><span><span class="history-prefix">开包</span>记录</span></button>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="total" data-page="album" aria-label="查看全部收集进度"><svg class="px" aria-hidden="true"><use href="#px-book"></use></svg><span><b id="owned-count">0</b> / <span id="total-count">6800</span></span></button>
+        <button id="sound-toggle" type="button" class="utility" title="音效" aria-pressed="true"></button>
+        <button type="button" class="utility" id="settings-open" aria-label="开包设置" title="开包设置"><svg viewBox="0 0 20 20" class="px" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0h4v3h3V2h2v2h1v2h-1v2h3v4h-3v2h1v2h-1v2h-2v-1h-3v3H8v-3H5v1H3v-2H2v-2h1v-2H0V8h3V6H2V4h1V2h2v1h3ZM8 6v1H7v1H6v4h1v1h1v1h4v-1h1v-1h1V8h-1V7h-1V6Z"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame" id="main">
+    <section id="home" aria-labelledby="home-title">
+      <div class="overworld" data-landscape="mail">
+        <section class="stage" id="pack-stage" aria-labelledby="pack-title">
+          <div class="fireflies" aria-hidden="true"></div><div class="sky-streaks" aria-hidden="true"><i></i><i></i></div>
+          <div class="pack-info">
+            <div class="scene-index"><span id="pack-series"></span><span id="pack-count"></span></div>
+            <h1 id="home-title" tabindex="-1"><span id="pack-title" aria-live="polite"></span></h1>
+            <p id="theme-description"></p>
+            <div class="pack-meter">
+              <div><span>本包收集</span><b id="pack-owned"></b></div>
+              <progress id="pack-progress" value="0" max="1" aria-label="本包收集进度"></progress>
+            </div>
+            <button class="small-rates" type="button" data-rules>查看掉落概率</button>
+          </div>
+          <div class="scene-switch">
+            <button type="button" class="step" data-step="-1" aria-label="上一个卡包"><svg class="px" aria-hidden="true"><use href="#px-left"></use></svg></button>
+            <button type="button" class="step" data-step="1" aria-label="下一个卡包"><svg class="px" aria-hidden="true"><use href="#px-right"></use></svg></button>
+          </div>
+          <button type="button" class="pack-hit" id="pack-hit" data-draw="1" aria-label="点击卡包开启一张">
+            <span class="fan" aria-hidden="true"><i></i><i></i><i></i></span><span class="shards" aria-hidden="true"></span><span class="packet" aria-hidden="true"><span class="packet-body"></span><span class="packet-seal"></span></span>
+          </button>
+          <div class="mail-rail">
+            <button type="button" class="mail-home" data-postbox id="mail-home"></button>
+            <button type="button" class="mail-duet" id="duet-invite" data-duet aria-label="一词两境，开始五题辨义练习">
+              <span class="duo-mini" aria-hidden="true"><img src="assets/card-5799.webp" alt=""><img src="assets/card-5799-alt.webp" alt=""></span>
+              <span><b>一词两境</b><small>选图辨义 · 5 题</small></span>
+            </button>
+          </div>
+          <aside class="rate-box" hidden>
+            <div><h2><svg class="px" aria-hidden="true"><use href="#px-star"></use></svg>掉落概率</h2><button type="button" data-rules aria-label="查看抽卡规则"><svg class="px" aria-hidden="true"><use href="#px-help"></use></svg></button></div>
+            <ul id="odds"></ul>
+          </aside>
+          <div class="stage-bottom">
+            <div class="pull-actions">
+              <button type="button" class="pixel-btn primary" data-draw="1"><svg class="px" aria-hidden="true"><use href="#px-pack"></use></svg><span id="single-label">开启一张</span></button>
+              <button type="button" class="pixel-btn secondary" id="triple-pull" data-draw="3"><svg class="px" aria-hidden="true"><use href="#px-brand"></use></svg>连抽三张</button>
+            </div>
+            <p class="stage-note" id="stage-note">点击卡包或向右滑动撕开封口</p>
+            <button type="button" class="text-btn" id="resume-pack" hidden></button>
+          </div>
+        </section>
+      </div>
+      <section class="pack-browse" aria-label="选择卡包">
+        <div class="pack-bar">
+          <h2><svg class="px" aria-hidden="true"><use href="#px-grid"></use></svg>卡包选择</h2>
+          <div class="pack-groups" id="pack-groups" role="group" aria-label="卡包系列"></div>
+          <div class="rail-controls">
+            <button type="button" data-rail="-1" aria-label="向前浏览卡包"><svg class="px" aria-hidden="true"><use href="#px-left"></use></svg></button>
+            <button type="button" data-rail="1" aria-label="向后浏览卡包"><svg class="px" aria-hidden="true"><use href="#px-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="pack-picker" id="pack-picker" role="group" aria-label="选择卡包主题"></div>
+      </section>
+      <section class="shelf" aria-labelledby="shelf-title">
+        <div class="section-heading"><h2><svg class="px" aria-hidden="true"><use href="#px-star"></use></svg><span id="shelf-title">系列预览</span></h2><button type="button" class="text-btn" data-page="album">打开图鉴</button></div>
+        <div class="shelf-grid" id="shelf-grid"></div>
+      </section>
+    </section>
+
+    <section id="album" aria-labelledby="album-title" hidden>
+      <header class="page-heading">
+        <div class="eyebrow"><span class="tiny-star" aria-hidden="true"></span> CET-6 词汇系列</div>
+        <h1 id="album-title" tabindex="-1">词卡图鉴<span class="title-dot">.</span></h1>
+        <p id="album-summary"></p>
+        <div class="book-links"><button type="button" data-wall><svg class="px" aria-hidden="true"><use href="#px-grid"></use></svg>我的展示墙</button><button type="button" data-backs><svg class="px" aria-hidden="true"><use href="#px-pack"></use></svg>纪念卡背</button></div>
+      </header>
+      <div class="filters panel" aria-label="图鉴筛选">
+        <div class="view-switch" aria-label="收藏范围">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="owned" aria-pressed="false">已收集</button>
+          <button type="button" data-filter="favorite" aria-pressed="false">已收藏</button>
+          <button type="button" data-filter="trained" aria-pressed="false">已升级</button>
+          <button type="button" data-filter="alternate" aria-pressed="false">异画系列</button>
+          <button type="button" data-filter="master" aria-pressed="false">星海珍藏</button>
+        </div>
+        <label class="search"><span class="sr-only">搜单词、词形、释义、搭配或梗名</span><input type="search" id="search" placeholder="搜单词、词形、释义、搭配或梗名" autocomplete="off"></label>
+        <label class="select"><span class="sr-only">卡包</span><select id="series-filter"><option value="all">全部卡包</option></select></label>
+        <label class="select"><span class="sr-only">稀有度</span><select id="rarity-filter"><option value="all">全部稀有度</option></select></label>
+      </div>
+      <div id="album-meter"></div>
+      <div class="binder"><div class="album-grid" id="album-grid"></div></div>
+      <nav id="album-pager" class="album-pager" aria-label="图鉴分页" hidden>
+        <button type="button" class="pixel-btn secondary" id="album-prev">上一页</button>
+        <span aria-live="polite" id="album-page"></span>
+        <button type="button" class="pixel-btn secondary" id="album-next">下一页</button>
+      </nav>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-title" hidden>
+      <header class="page-heading">
+        <div class="eyebrow"><span class="tiny-star" aria-hidden="true"></span> CET-6 词汇系列</div>
+        <h1 id="practice-title" tabindex="-1">单词练习<span class="title-dot">.</span></h1>
+        <p>每组最多 5 题，优先复习到期词。看图和听音都答对的词，会帮你建设小镇。</p>
+      </header>
+      <button type="button" class="mail-banner" data-postbox id="mail-banner"></button>
+      <div id="quick-trips"></div>
+      <div class="practice-layout">
+        <div class="panel training-panel">
+          <div class="view-switch practice-modes" role="group" aria-label="练习方式">
+            <button type="button" data-practice-mode="scene" aria-pressed="true"><svg class="px" aria-hidden="true"><use href="#px-study"></use></svg>看图填词</button>
+            <button type="button" data-practice-mode="listen" aria-pressed="false"><svg class="px" aria-hidden="true"><use href="#px-ear"></use></svg>听音拼写</button>
+          </div>
+          <div id="practice-body"></div>
+        </div>
+        <aside class="panel review-panel" aria-labelledby="review-title">
+          <h2 id="review-title">复习进度</h2>
+          <p id="review-mode"></p>
+          <dl class="review-counts">
+            <div><dt>待复习</dt><dd id="review-due">0</dd></div>
+            <div><dt>未练过</dt><dd id="review-new">0</dd></div>
+          </dl>
+          <p class="review-note" id="review-next"></p>
+          <button type="button" class="duet-side" data-duet><span><b>一词两境</b><small data-duet-score>读例句，选画面</small></span><span class="duet-play">挑战 5 题</span></button>
+          <button type="button" class="pixel-btn secondary" id="mistake-book">练习错词本</button>
+          <details class="growth-rules"><summary>卡面如何升级？</summary><p>答对看图填词或听音拼写，获得青铜。两种都答对，获得银箔。再完成一次到期复习，即可获得鎏金。复习印记最早在首次答对该题型的 24 小时后获得，也可以提前于银箔获得。同一题型按期连续答对 4 次，且首次答对已满 7 天，鎏金卡会升级为星海珍藏，并开放该词已有的异画。提前答题不增加次数。</p></details>
+          <p class="review-note">答对后拉长复习间隔；答错或看答案的词会较快再出现。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="town" aria-labelledby="town-title" hidden>
+      <header class="bay-title"><h1 id="town-title" tabindex="-1">记忆小镇</h1><div id="climate"></div></header>
+      <div id="coast-tabs" role="group" aria-label="小镇地点"></div>
+      <div id="inner-coast" hidden></div>
+      <div id="harbor-view"></div>
+      <div id="excursions"></div>
+    </section>
+    <section id="profile" aria-labelledby="profile-title" hidden>
+      <h1 id="profile-title" tabindex="-1" class="sr-only">学习档案</h1>
+      <div id="study-pass"></div>
+      <div class="log-columns">
+        <section class="log-paper" id="log-month" aria-label="学习日历"></section>
+        <section class="log-paper" id="log-report" aria-label="答题统计"></section>
+      </div>
+      <section class="log-paper" id="log-drill" aria-label="复习建议"></section>
+      <section id="medals" aria-labelledby="medal-title"></section>
+      <div class="log-end">档案仅保存在当前浏览器，换设备前请先备份。<button class="text-btn" type="button" data-log="backup">导出或导入进度</button></div>
+    </section>
+    <section id="history" aria-labelledby="history-title" hidden>
+      <header class="page-heading">
+        <div class="eyebrow"><span class="tiny-star" aria-hidden="true"></span> CET-6 词汇系列</div>
+        <h1 id="history-title" tabindex="-1">开包记录<span class="title-dot">.</span></h1>
+        <p id="history-summary"></p>
+      </header>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="frame site-footer">
+    <span>词卡补给站 · 6800 词学生测试版</span>
+    <a id="beta-feedback" href="https://cet6-student-feedback.ktwq232-7297.chatgpt.site/feedback" target="_blank" rel="noopener">提交测试反馈</a>
+    <a href="https://github.com/kajweb/dict" target="_blank" rel="noopener">扩展词库来源</a>
+    <a href="vocabulary.html">词义来源</a>
+    <a href="audio-credits.html" target="_blank" rel="noopener">发音来源</a>
+    <span id="save-status">进度保存在当前浏览器</span>
+  </footer>
+
+  <dialog id="reveal-dialog" aria-labelledby="reveal-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><h2 id="reveal-title">开包结果</h2><button type="button" class="close-btn" data-close="reveal" aria-label="关闭并收下本包" title="关闭并收下本包所有词卡">×</button></div>
+      <div class="pack-steps" id="pack-steps" aria-hidden="true"></div>
+      <div id="reveal-slot" class="reveal-slot"></div>
+      <div class="dialog-actions" id="reveal-actions"></div>
+    </div>
+  </dialog>
+
+  <dialog id="card-dialog" aria-labelledby="card-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><h2 id="card-dialog-title">单词卡</h2><button type="button" class="close-btn" data-close="card" aria-label="关闭单词卡">×</button></div>
+      <div id="card-slot"></div>
+    </div>
+  </dialog>
+  <dialog id="post-dialog" aria-labelledby="post-title">
+    <header class="post-top"><h2 id="post-title">海鸥邮路</h2><span id="post-count"></span><button type="button" class="close-btn" data-post-close aria-label="关闭邮册">×</button></header>
+    <div id="post-content"></div>
+  </dialog>
+  <dialog id="duet-dialog" aria-labelledby="duet-title">
+    <div class="duet-header"><h2 id="duet-title"><svg class="px" aria-hidden="true"><use href="#px-star"></use></svg>一词两境</h2><span id="duet-counter"></span><button type="button" class="close-btn" data-duet-close aria-label="关闭一词两境">×</button></div>
+    <div id="duet-body"></div>
+  </dialog>
+  <dialog id="match-dialog" aria-labelledby="match-heading">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><h2 id="match-heading">词义速配</h2><button type="button" class="close-btn" id="match-close" aria-label="退出速配">×</button></div>
+      <div id="match-content"></div>
+    </div>
+  </dialog>
+  <dialog id="trip" aria-labelledby="trip-name">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><h2 id="trip-name"></h2><button type="button" class="close-btn" aria-label="关闭活动" id="trip-x">×</button></div>
+      <div id="trip-content"></div>
+    </div>
+  </dialog>
+  <dialog id="utility-dialog" aria-labelledby="tool-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><h2 id="tool-title">开包设置</h2><button type="button" class="close-btn" id="tool-close" aria-label="关闭">×</button></div>
+      <div id="preferences">
+        <button type="button" id="auto-us" aria-pressed="true">翻卡美音</button>
+        <button type="button" id="quick-open" aria-pressed="false">快速开包</button>
+        <details class="travel-backup"><summary>学习进度备份</summary>
+          <p>换网址、设备或浏览器时，先在原站导出 JSON，再到新站导入。收藏、复习、小镇、书屋、邮册和档案一起搬家。文件只在本机读取，请勿公开。</p>
+          <button class="text-btn" id="save-trip">导出进度</button><button class="text-btn" id="load-trip">导入进度</button>
+          <input id="backup-file" type="file" accept="application/json,.json" hidden><p id="backup-msg" role="status"></p>
+        </details>
+        <p>快速开包会跳过撕包动画，仍由你逐张翻卡。</p>
+      </div>
+      <div id="drop-rules" hidden><ul id="rule-rates"></ul><p id="pack-odds-note"></p><a href="grading.html" target="_blank" rel="noopener">词频和难度如何决定稀有度？</a></div>
+      <div id="showroom" hidden></div>
+    </div>
+  </dialog>
+  <audio id="pronunciation" preload="none"></audio>
+  <div class="sr-only" id="announcement" role="status"></div>
+</body>
+</html>

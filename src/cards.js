@@ -1,0 +1,496 @@
+"use strict";
+
+const RARITIES = {
+  C: { label: "普通", rate: 56 },
+  R: { label: "稀有", rate: 27 },
+  SR: { label: "史诗", rate: 13 },
+  SSR: { label: "传说", rate: 4 },
+};
+
+const CARDS = [
+  {
+    word: "cultivate", ipa: "/ˈkʌltɪveɪt/", pos: "v.", meaning: "培养；养成", tier: "C",
+    phrase: "cultivate a habit", phraseZh: "培养习惯",
+    example: "Try to cultivate a habit of reading every day.", exampleZh: "试着养成每天阅读的习惯。",
+    art: "学生在窗边读书，猫趴在旁边睡着了", id: 1,
+  },
+  {
+    word: "glimpse", ipa: "/ɡlɪmps/", pos: "n. / v.", meaning: "一瞥；瞥见", tier: "C",
+    phrase: "catch a glimpse of", phraseZh: "瞥见",
+    example: "We caught a glimpse of a deer through the trees.", exampleZh: "我们透过树林瞥见了一只鹿。",
+    art: "雾气笼罩的树林里出现一只鹿", id: 2,
+  },
+  {
+    word: "durable", ipa: "/ˈdjʊərəbl/", pos: "adj.", meaning: "耐用的；持久的", tier: "C",
+    phrase: "durable materials", phraseZh: "耐用材料",
+    example: "These hiking boots are made of durable leather.", exampleZh: "这双登山靴用耐用的皮革制成。",
+    art: "雨中岩石上的旧登山靴", id: 3,
+  },
+  {
+    word: "navigate", ipa: "/ˈnævɪɡeɪt/", pos: "v.", meaning: "导航；应对", tier: "R",
+    phrase: "navigate unfamiliar streets", phraseZh: "在陌生街道上找路",
+    example: "A compass helped us navigate through the forest.", exampleZh: "指南针帮助我们穿过了森林。",
+    art: "徒步者在森林岔路用指南针辨别方向", id: 4,
+  },
+  {
+    word: "transform", ipa: "/trænsˈfɔːm/", pos: "v.", meaning: "改变；使转变", tier: "C",
+    phrase: "transform A into B", phraseZh: "把 A 变成 B",
+    example: "The caterpillar transforms into a butterfly.", exampleZh: "毛毛虫蜕变成蝴蝶。",
+    art: "叶片上的毛毛虫与紫色蝴蝶", id: 5,
+  },
+  {
+    word: "diverse", ipa: "/daɪˈvɜːs/", pos: "adj.", meaning: "多样的；不同的", tier: "C",
+    phrase: "a diverse range of", phraseZh: "种类繁多的",
+    example: "The market sells a diverse range of fruits.", exampleZh: "这个市场出售种类繁多的水果。",
+    art: "市场摊位上摆着各色果蔬", id: 6,
+  },
+  {
+    word: "allocate", ipa: "/ˈæləkeɪt/", pos: "v.", meaning: "分配；拨给", tier: "R",
+    phrase: "allocate resources to", phraseZh: "把资源分配给",
+    example: "The city allocated more funds to public libraries.", exampleZh: "市政府给公共图书馆拨了更多经费。",
+    art: "市政人员把预算拨给公共图书馆", id: 7,
+  },
+  {
+    word: "reinforce", ipa: "/ˌriːɪnˈfɔːs/", pos: "v.", meaning: "加固；强化", tier: "R",
+    phrase: "reinforce a structure", phraseZh: "加固结构",
+    example: "They used wooden beams to reinforce the tunnel.", exampleZh: "他们用木梁加固隧道。",
+    art: "矿工在灯下给隧道安装支撑梁", id: 8,
+  },
+  {
+    word: "prosper", ipa: "/ˈprɒspə(r)/", pos: "v.", meaning: "繁荣；兴旺", tier: "SR",
+    phrase: "continue to prosper", phraseZh: "持续繁荣",
+    example: "The town began to prosper as trade grew.", exampleZh: "随着贸易的发展，小镇开始繁荣起来。",
+    art: "傍晚灯火通明的繁华市镇", id: 9,
+  },
+  {
+    word: "emerge", ipa: "/ɪˈmɜːdʒ/", pos: "v.", meaning: "出现；显露；浮现", tier: "SR",
+    phrase: "emerge from", phraseZh: "从……中出现",
+    example: "A tiny green shoot emerged from a crack in the pavement.", exampleZh: "一株小小的绿芽从人行道的裂缝里冒出来。",
+    art: "一株绿芽从破裂的石板里长出", id: 10,
+  },
+  {
+    word: "coincide", ipa: "/ˌkəʊɪnˈsaɪd/", pos: "v.", meaning: "同时发生；相符", tier: "SR",
+    phrase: "coincide with", phraseZh: "与……同时发生",
+    example: "The conference coincides with the school holidays.", exampleZh: "会议恰逢学校放假。",
+    art: "会议和学校假期落在日历上的同一段", id: 11,
+  },
+  {
+    word: "illuminate", ipa: "/ɪˈluːmɪneɪt/", pos: "v.", meaning: "照亮；阐明", tier: "SSR",
+    phrase: "illuminate a room", phraseZh: "照亮房间",
+    example: "A lantern illuminated the narrow alley.", exampleZh: "一盏灯笼照亮了狭窄的小巷。",
+    art: "金色灯笼照亮蓝紫色夜巷", id: 12,
+  },
+  {
+    word: "absorb", ipa: "/əbˈzɔːb/", pos: "v.", meaning: "理解并记住；吸收信息", tier: "C",
+    phrase: "absorb information", phraseZh: "理解并记住信息",
+    example: "Students need time to absorb new information.", exampleZh: "学生需要时间来吸收新信息。",
+    art: "学生看完新知识后合上书整理思路", id: 13,
+  },
+  {
+    word: "adapt", ipa: "/əˈdæpt/", pos: "v.", meaning: "适应；改编", tier: "C",
+    phrase: "adapt to change", phraseZh: "适应变化",
+    example: "Small businesses must adapt to changing markets.", exampleZh: "小企业必须适应不断变化的市场。",
+    art: "街边小店为新顾客改做线上订单", id: 14,
+  },
+  {
+    word: "assess", ipa: "/əˈses/", pos: "v.", meaning: "评估；估算", tier: "C",
+    phrase: "assess the risk", phraseZh: "评估风险",
+    example: "The team assessed the risk before testing the device.", exampleZh: "团队在测试设备前评估了风险。",
+    art: "检测小组在试机前逐项检查风险", id: 15,
+  },
+  {
+    word: "contribute", ipa: "/kənˈtrɪbjuːt/", pos: "v.", meaning: "贡献；促成", tier: "C",
+    phrase: "contribute to", phraseZh: "为……做贡献；促成",
+    example: "Better lighting can contribute to road safety.", exampleZh: "更好的照明有助于提高道路安全。",
+    art: "新装的路灯让夜间的斑马线清晰可见", id: 16,
+  },
+  {
+    word: "convert", ipa: "/kənˈvɜːt/", pos: "v.", meaning: "转变；改造", tier: "C",
+    phrase: "convert A into B", phraseZh: "把 A 转换成 B",
+    example: "Solar panels convert sunlight into electricity.", exampleZh: "太阳能电池板把阳光转化成电能。",
+    art: "太阳能板把阳光转成电力，点亮灯泡", id: 17,
+  },
+  {
+    word: "crucial", ipa: "/ˈkruːʃəl/", pos: "adj.", meaning: "至关重要的", tier: "C",
+    phrase: "play a crucial role in", phraseZh: "在……中起关键作用",
+    example: "Sleep plays a crucial role in learning and memory.", exampleZh: "睡眠在学习和记忆中起着关键作用。",
+    art: "睡熟的学生在梦里回忆起白天学过的图示", id: 18,
+  },
+  {
+    word: "define", ipa: "/dɪˈfaɪn/", pos: "v.", meaning: "给……下定义；界定", tier: "C",
+    phrase: "clearly define the scope", phraseZh: "清楚地界定范围",
+    example: "The team defined what the project would cover.", exampleZh: "团队界定了这个项目的范围。",
+    art: "团队在白板上圈定项目的工作范围", id: 19,
+  },
+  {
+    word: "encounter", ipa: "/ɪnˈkaʊntə(r)/", pos: "v. / n.", meaning: "遇到；偶遇", tier: "C",
+    phrase: "encounter difficulties", phraseZh: "遇到困难",
+    example: "We encountered several delays on the way to the airport.", exampleZh: "去机场的路上，我们遇到了几次延误。",
+    art: "去机场的乘客被堵在长长的车队里", id: 20,
+  },
+  {
+    word: "enhance", ipa: "/ɪnˈhɑːns/", pos: "v.", meaning: "增强；提高", tier: "C",
+    phrase: "enhance the quality of", phraseZh: "提高……的质量",
+    example: "Subtitles can enhance the viewing experience for language learners.", exampleZh: "字幕能改善语言学习者的观看体验。",
+    art: "学习者借助字幕看懂了外语影片", id: 21,
+  },
+  {
+    word: "evaluate", ipa: "/ɪˈvæljueɪt/", pos: "v.", meaning: "评估；评价", tier: "C",
+    phrase: "evaluate the effectiveness of", phraseZh: "评估……的效果",
+    example: "The school evaluated the effectiveness of its new reading programme.", exampleZh: "学校评估了新阅读计划的效果。",
+    art: "教师对照两次阅读测评记录", id: 22,
+  },
+  {
+    word: "expose", ipa: "/ɪkˈspəʊz/", pos: "v.", meaning: "使接触；使暴露；揭露", tier: "C",
+    phrase: "expose someone to something", phraseZh: "让某人接触某事物",
+    example: "The exchange programme exposed students to different ways of learning.", exampleZh: "交换项目让学生接触到不同的学习方式。",
+    art: "交换生从阶梯教室来到一起做模型的小组", id: 23,
+  },
+  {
+    word: "generate", ipa: "/ˈdʒenəreɪt/", pos: "v.", meaning: "产生；生成", tier: "C",
+    phrase: "generate interest", phraseZh: "引发兴趣",
+    example: "The exhibition generated interest in local history.", exampleZh: "这场展览激发了人们对当地历史的兴趣。",
+    art: "市民围在展柜旁看家乡的老照片", id: 24,
+  },
+  {
+    word: "adequate", ipa: "/ˈædɪkwət/", pos: "adj.", meaning: "足够的；合格的", tier: "R",
+    phrase: "adequate funding", phraseZh: "充足的资金",
+    example: "The clinic needs adequate funding to stay open on weekends.", exampleZh: "这家诊所需要充足的资金，才能在周末开放。",
+    art: "诊所用周末值班所需的经费安排开门", id: 25,
+  },
+  {
+    word: "advocate", ipa: "/ˈædvəkeɪt/", pos: "v.", meaning: "提倡；拥护", tier: "R",
+    phrase: "advocate for reform", phraseZh: "倡导改革",
+    example: "Several groups advocate for shorter working hours.", exampleZh: "几个团体主张缩短工作时间。",
+    art: "工人们举起时钟标牌呼吁缩短工时", id: 26,
+  },
+  {
+    word: "attribute", ipa: "/əˈtrɪbjuːt/", pos: "v.", meaning: "把……归因于", tier: "R",
+    phrase: "attribute A to B", phraseZh: "把 A 归因于 B",
+    example: "The coach attributed the team's improvement to regular practice.", exampleZh: "教练把球队的进步归功于定期训练。",
+    art: "教练指着训练日历和上升的成绩，向队员说明进步原因", id: 27,
+  },
+  {
+    word: "compensate", ipa: "/ˈkɒmpenseɪt/", pos: "v.", meaning: "补偿；弥补", tier: "R",
+    phrase: "compensate for", phraseZh: "弥补",
+    example: "Flexible scheduling helped compensate for the long commute.", exampleZh: "灵活的作息安排在一定程度上弥补了通勤时间长的不足。",
+    art: "通勤者把上班时间挪后以抵消长途通勤的影响", id: 28,
+  },
+  {
+    word: "criterion", ipa: "/kraɪˈtɪəriən/", pos: "n.", meaning: "标准；准则", tier: "R",
+    phrase: "meet a criterion", phraseZh: "符合一项标准",
+    example: "Cost is only one criterion for choosing a supplier.", exampleZh: "成本只是选择供应商的一项标准。",
+    art: "采购员比较几家供货商的价格、品质和交期", id: 29,
+  },
+  {
+    word: "explicit", ipa: "/ɪkˈsplɪsɪt/", pos: "adj.", meaning: "明确的；直截了当的", tier: "R",
+    phrase: "explicit instructions", phraseZh: "明确的操作说明",
+    example: "The manual gives explicit instructions for installing the battery.", exampleZh: "手册对如何安装电池给出了明确的说明。",
+    art: "装灯的人对照清晰的电池安装图", id: 30,
+  },
+  {
+    word: "insight", ipa: "/ˈɪnsaɪt/", pos: "n.", meaning: "洞察；深入了解", tier: "R",
+    phrase: "gain insight into", phraseZh: "深入了解",
+    example: "The interviews gave us insight into how people use public spaces.", exampleZh: "这些访谈让我们深入了解人们如何使用公共空间。",
+    art: "采访者在公园倾听使用者讲述自己的体验", id: 31,
+  },
+  {
+    word: "interpret", ipa: "/ɪnˈtɜːprɪt/", pos: "v.", meaning: "解读；理解", tier: "R",
+    phrase: "interpret the results", phraseZh: "解读结果",
+    example: "It is too early to interpret the results of the survey.", exampleZh: "现在解读调查结果还为时过早。",
+    art: "调查还在进行，研究员暂缓解读图表", id: 32,
+  },
+  {
+    word: "negotiate", ipa: "/nɪˈɡəʊʃieɪt/", pos: "v.", meaning: "谈判；协商", tier: "R",
+    phrase: "negotiate an agreement", phraseZh: "通过协商达成协议",
+    example: "The two companies negotiated a new agreement.", exampleZh: "两家公司通过协商达成了一份新协议。",
+    art: "两位商人隔着货台握手达成协议", id: 33,
+  },
+  {
+    word: "substantial", ipa: "/səbˈstænʃəl/", pos: "adj.", meaning: "大量的；重大的", tier: "R",
+    phrase: "a substantial increase", phraseZh: "大幅增长",
+    example: "The city saw a substantial increase in bicycle use.", exampleZh: "这座城市骑自行车出行的人数大幅增加。",
+    art: "骑自行车通勤的人群大幅增长", id: 34,
+  },
+  {
+    word: "accommodate", ipa: "/əˈkɒmədeɪt/", pos: "v.", meaning: "满足；适应", tier: "SR",
+    phrase: "accommodate different needs", phraseZh: "满足不同需求",
+    example: "The revised schedule accommodates both day and night shifts.", exampleZh: "调整后的时间表兼顾了白班和夜班。",
+    art: "排班表分别为白班和夜班留出时间", id: 35,
+  },
+  {
+    word: "coherent", ipa: "/kəʊˈhɪərənt/", pos: "adj.", meaning: "连贯的；有条理的", tier: "SR",
+    phrase: "a coherent argument", phraseZh: "逻辑连贯的论证",
+    example: "The essay presents a coherent argument supported by data.", exampleZh: "这篇文章提出了有数据支撑、逻辑连贯的论证。",
+    art: "写作者把论据和数据按顺序串联起来", id: 36,
+  },
+  {
+    word: "consolidate", ipa: "/kənˈsɒlɪdeɪt/", pos: "v.", meaning: "巩固；合并", tier: "SR",
+    phrase: "consolidate knowledge", phraseZh: "巩固知识",
+    example: "A short review at the end of each class helps consolidate knowledge.", exampleZh: "每节课结束时做一次简短复习，有助于巩固知识。",
+    art: "学生将零散笔记整理进一本册子", id: 37,
+  },
+  {
+    word: "deteriorate", ipa: "/dɪˈtɪəriəreɪt/", pos: "v.", meaning: "恶化；变坏", tier: "SR",
+    phrase: "deteriorate rapidly", phraseZh: "迅速恶化",
+    example: "Air quality deteriorated rapidly during the wildfire.", exampleZh: "山火期间，空气质量迅速恶化。",
+    art: "野火烟尘笼罩城区，空气质量表指针上升", id: 38,
+  },
+  {
+    word: "implement", ipa: "/ˈɪmplɪment/", pos: "v.", meaning: "实施；执行", tier: "SR",
+    phrase: "implement a policy", phraseZh: "实施一项政策",
+    example: "The council implemented a policy to cut food waste.", exampleZh: "市议会实施了一项减少食物浪费的政策。",
+    art: "食堂按市议会的新规定称量剩饭并分类收集", id: 39,
+  },
+  {
+    word: "indispensable", ipa: "/ˌɪndɪˈspensəbəl/", pos: "adj.", meaning: "不可或缺的", tier: "SR",
+    phrase: "indispensable to", phraseZh: "对……不可或缺",
+    example: "Accurate records are indispensable to scientific research.", exampleZh: "准确的记录对科学研究不可或缺。",
+    art: "实验员把样本编号和测量结果逐一记录", id: 40,
+  },
+  {
+    word: "negligible", ipa: "/ˈneɡlɪdʒəbəl/", pos: "adj.", meaning: "微不足道的；可忽略的", tier: "SR",
+    phrase: "a negligible effect", phraseZh: "微乎其微的影响",
+    example: "The change had a negligible effect on processing time.", exampleZh: "这项改动对处理耗时的影响微乎其微。",
+    art: "优化前后的两个计时器几乎同时停下", id: 41,
+  },
+  {
+    word: "plausible", ipa: "/ˈplɔːzəbəl/", pos: "adj.", meaning: "看似合理的；可信的", tier: "SR",
+    phrase: "a plausible explanation", phraseZh: "一个看似合理的解释",
+    example: "The researchers offered a plausible explanation for the drop in sales.", exampleZh: "研究人员为销量下降提出了一个看似合理的解释。",
+    art: "研究员用客流变化解释销售下滑", id: 42,
+  },
+  {
+    word: "reconcile", ipa: "/ˈrekənsaɪl/", pos: "v.", meaning: "调和；使和解；使一致", tier: "SR",
+    phrase: "reconcile A with B", phraseZh: "使 A 与 B 相协调",
+    example: "Some workers struggle to reconcile their jobs with family responsibilities.", exampleZh: "一些员工很难兼顾工作与家庭责任。",
+    art: "家长一边处理工作一边照顾孩子", id: 43,
+  },
+  {
+    word: "ambiguous", ipa: "/æmˈbɪɡjuəs/", pos: "adj.", meaning: "有歧义的；含糊的", tier: "SSR",
+    phrase: "ambiguous wording", phraseZh: "有歧义的措辞",
+    example: "The ambiguous wording left readers unsure of the deadline.", exampleZh: "含糊的措辞让读者无法确定截止日期。",
+    art: "两名读者将同一句截止说明标在不同日期", id: 44,
+  },
+  {
+    word: "empirical", ipa: "/ɪmˈpɪrɪkəl/", pos: "adj.", meaning: "以观察或实验为依据的；实证的", tier: "SSR",
+    phrase: "empirical evidence", phraseZh: "实证证据",
+    example: "The theory needs more empirical evidence before it can be widely accepted.", exampleZh: "这一理论还需要更多实证证据，才能得到广泛接受。",
+    art: "科学家反复测量实验样本以检验理论", id: 45,
+  },
+  {
+    word: "intrinsic", ipa: "/ɪnˈtrɪnzɪk/", pos: "adj.", meaning: "内在的；固有的", tier: "SSR",
+    phrase: "intrinsic motivation", phraseZh: "内在动机",
+    example: "Curiosity is one source of intrinsic motivation.", exampleZh: "好奇心是内在动机的来源之一。",
+    art: "孩子出于好奇自发地观察池塘生物", id: 46,
+  },
+  {
+    word: "paradox", ipa: "/ˈpærədɒks/", pos: "n.", meaning: "悖论；看似矛盾的情况", tier: "SSR",
+    phrase: "an apparent paradox", phraseZh: "一个表面上看似矛盾的现象",
+    example: "The paradox is that having more choices can make it harder to decide.", exampleZh: "矛盾之处在于，选择更多反而可能更难做决定。",
+    art: "面对过多选项的购物者难以下决定", id: 47,
+  },
+  {
+    word: "undermine", ipa: "/ˌʌndəˈmaɪn/", pos: "v.", meaning: "逐渐削弱；损害", tier: "SSR",
+    phrase: "undermine public trust", phraseZh: "损害公众信任",
+    example: "Repeated delays undermined public trust in the project.", exampleZh: "一再拖延损害了公众对该项目的信任。",
+    art: "市民看到工程一再延期，收起了期待的笑容", id: 48,
+  },
+  {
+    word: "assemble", ipa: "/əˈsembəl/", pos: "v.", meaning: "组装", tier: "C",
+    phrase: "assemble the parts", phraseZh: "组装零件",
+    example: "The robots assemble the parts to make a mechanical bird.", exampleZh: "机器人把零件组装成一只机械鸟。",
+    art: "小机器人一同组装机械鸟", id: 49,
+  },
+  {
+    word: "conserve", ipa: "/kənˈsɜːv/", pos: "v.", meaning: "节约；保护", tier: "C",
+    phrase: "conserve water", phraseZh: "节约用水",
+    example: "We collect rainwater to conserve water during the dry season.", exampleZh: "我们收集雨水，以便在旱季节约用水。",
+    art: "屋檐下的木桶接住雨水", id: 50,
+  },
+  {
+    word: "detect", ipa: "/dɪˈtekt/", pos: "v.", meaning: "察觉；探测", tier: "C",
+    phrase: "detect a signal", phraseZh: "探测信号",
+    example: "The device can detect a coin buried under the path.", exampleZh: "这台设备能探测到埋在小路下的硬币。",
+    art: "探测器下方的泥土中埋着一枚硬币", id: 51,
+  },
+  {
+    word: "adjacent", ipa: "/əˈdʒeɪsənt/", pos: "adj.", meaning: "毗邻的；相邻的", tier: "C",
+    phrase: "adjacent to the station", phraseZh: "紧邻车站",
+    example: "Our new office is adjacent to the station.", exampleZh: "我们的新办公室紧邻车站。",
+    art: "办公楼和火车站比邻而立", id: 52,
+  },
+  {
+    word: "extract", ipa: "/ɪkˈstrækt/", pos: "v.", meaning: "提取；取出", tier: "R",
+    phrase: "extract juice from fruit", phraseZh: "从水果中榨取果汁",
+    example: "Use the press to extract juice from the oranges.", exampleZh: "用压榨器从橙子里榨取果汁。",
+    art: "一只橙子被挤压，果汁流入杯中", id: 53,
+  },
+  {
+    word: "accumulate", ipa: "/əˈkjuːmjəleɪt/", pos: "v.", meaning: "积累；堆积", tier: "R",
+    phrase: "accumulate over time", phraseZh: "随时间积累",
+    example: "Letters accumulate on the desk when the post office is closed.", exampleZh: "邮局关门时，信件就会在桌上越堆越多。",
+    art: "邮局桌上堆高的信封", id: 54,
+  },
+  {
+    word: "contaminate", ipa: "/kənˈtæmɪneɪt/", pos: "v.", meaning: "污染；弄脏", tier: "SR",
+    phrase: "contaminate the water supply", phraseZh: "污染水源",
+    example: "A small leak can contaminate the water supply for an entire town.", exampleZh: "一处小小的泄漏就可能污染整座城镇的水源。",
+    art: "管道漏出的紫色液体流入小镇的水库", id: 55,
+  },
+  {
+    word: "restrict", ipa: "/rɪˈstrɪkt/", pos: "v.", meaning: "限制；约束", tier: "R",
+    phrase: "restrict access to", phraseZh: "限制进入",
+    example: "The ropes restrict access to the damaged staircase.", exampleZh: "这些绳索限制人员进入受损的楼梯。",
+    art: "博物馆的楼梯被红绳拦住", id: 56,
+  },
+  {
+    word: "retrieve", ipa: "/rɪˈtriːv/", pos: "v.", meaning: "取回；找回", tier: "R",
+    phrase: "retrieve a lost key", phraseZh: "找回丢失的钥匙",
+    example: "She lowered a hook into the well to retrieve her key.", exampleZh: "她把钩子放进井里，想取回自己的钥匙。",
+    art: "井口垂下的钩子勾住一把钥匙", id: 57,
+  },
+  {
+    word: "simulate", ipa: "/ˈsɪmjəleɪt/", pos: "v.", meaning: "模拟；仿真", tier: "SR",
+    phrase: "simulate a landing", phraseZh: "模拟着陆",
+    example: "The crew use a computer to simulate a landing in heavy fog.", exampleZh: "机组人员用计算机模拟在浓雾中着陆。",
+    art: "飞行员在地面模拟驾驶舱里训练", id: 58,
+  },
+  {
+    word: "surpass", ipa: "/səˈpɑːs/", pos: "v.", meaning: "超过；胜过", tier: "SR",
+    phrase: "surpass expectations", phraseZh: "超出预期",
+    example: "With steady practice, she hopes to surpass her previous record.", exampleZh: "她希望通过持续练习超越自己之前的纪录。",
+    art: "跑者在计时器前冲击自己的旧纪录", id: 59,
+  },
+  {
+    word: "intricate", ipa: "/ˈɪntrɪkət/", pos: "adj.", meaning: "错综复杂的；精细的", tier: "SSR",
+    phrase: "an intricate mechanism", phraseZh: "精密复杂的装置",
+    example: "Inside the clock, an intricate mechanism keeps the hands moving.", exampleZh: "钟里面有一套精密复杂的装置驱动指针转动。",
+    art: "钟表内部大小齿轮交错咬合", id: 60,
+  },
+  {
+    word: "peninsula", ipa: "/pəˈnɪnsjələ/", pos: "n.", meaning: "半岛", tier: "C",
+    phrase: "a narrow peninsula", phraseZh: "狭长的半岛",
+    example: "The village lies at the tip of a narrow peninsula.", exampleZh: "村庄位于一座狭长半岛的尖端。",
+    art: "海岬尽头坐落着一座小村庄", id: 61,
+  },
+  {
+    word: "summit", ipa: "/ˈsʌmɪt/", pos: "n.", meaning: "山顶", tier: "R",
+    phrase: "reach the summit", phraseZh: "到达山顶",
+    example: "They reached the summit just as the sun rose.", exampleZh: "太阳升起时，他们抵达了山顶。",
+    art: "云海之上，红旗插在积雪的最高峰", id: 62,
+  },
+  {
+    word: "erupt", ipa: "/ɪˈrʌpt/", pos: "v.", meaning: "喷发；突然爆发", tier: "SR",
+    phrase: "erupt without warning", phraseZh: "毫无预警地喷发",
+    example: "A volcano can erupt after decades of silence.", exampleZh: "火山沉寂数十年后仍可能喷发。",
+    art: "熔岩冲出火山口，火星飞向夜空", id: 63,
+  },
+  {
+    word: "erosion", ipa: "/ɪˈrəʊʒən/", pos: "n.", meaning: "侵蚀；逐渐削弱", tier: "R",
+    phrase: "soil erosion", phraseZh: "土壤侵蚀",
+    example: "Plant roots help prevent soil erosion on steep slopes.", exampleZh: "植物根系有助于防止陡坡上的土壤侵蚀。",
+    art: "坡地上的根系固定土壤，旁边裸土被雨水冲走", id: 64,
+  },
+  {
+    word: "terrain", ipa: "/təˈreɪn/", pos: "n.", meaning: "地形；地势", tier: "C",
+    phrase: "rocky terrain", phraseZh: "多岩石的地形",
+    example: "The rough terrain made the final mile slow and difficult.", exampleZh: "崎岖的地形让最后一英里走得缓慢而艰难。",
+    art: "徒步者拿着地图，观察脚下起伏的岩地", id: 65,
+  },
+  {
+    word: "migrate", ipa: "/maɪˈɡreɪt/", pos: "v.", meaning: "迁徙；迁移", tier: "R",
+    phrase: "migrate south", phraseZh: "向南迁徙",
+    example: "These birds migrate south as the days grow shorter.", exampleZh: "随着白昼变短，这些鸟向南迁徙。",
+    art: "成群候鸟排成人字形飞过湿地", id: 66,
+  },
+  {
+    word: "orbit", ipa: "/ˈɔːbɪt/", pos: "n. / v.", meaning: "轨道；绕轨道运行", tier: "SR",
+    phrase: "in orbit around Earth", phraseZh: "在环绕地球的轨道上",
+    example: "The satellite remains in orbit around Earth.", exampleZh: "这颗卫星一直在环绕地球的轨道上运行。",
+    art: "金色卫星沿弧形轨道绕行星飞行", id: 67,
+  },
+  {
+    word: "eclipse", ipa: "/ɪˈklɪps/", pos: "n. / v.", meaning: "日食或月食；使黯然失色", tier: "SSR",
+    phrase: "a total solar eclipse", phraseZh: "一次日全食",
+    example: "During a total solar eclipse, the Moon hides the bright face of the Sun.", exampleZh: "发生日全食时，月球遮住太阳明亮的表面。",
+    art: "暗色圆盘遮住太阳，日冕在群山上空发亮", id: 68,
+  },
+  {
+    word: "fossil", ipa: "/ˈfɒsəl/", pos: "n.", meaning: "化石", tier: "C",
+    phrase: "a fossil record", phraseZh: "一份化石记录",
+    example: "The fossil shows the spiral shell of an ancient sea creature.", exampleZh: "这块化石保留着一种古代海洋生物的螺旋形外壳。",
+    art: "刷子扫开砂土，岩石里露出螺旋形的菊石印迹", id: 69,
+  },
+  {
+    word: "lens", ipa: "/lenz/", pos: "n.", meaning: "透镜；镜头", tier: "C",
+    phrase: "a convex lens", phraseZh: "凸透镜",
+    example: "A convex lens can focus sunlight onto a small spot.", exampleZh: "凸透镜可以将阳光聚焦成一个小光点。",
+    art: "凸透镜将平行阳光汇聚成一个小亮点", id: 70,
+  },
+  {
+    word: "apparatus", ipa: "/ˌæpəˈreɪtəs/", pos: "n.", meaning: "仪器；装置", tier: "SR",
+    phrase: "laboratory apparatus", phraseZh: "实验仪器",
+    example: "The laboratory apparatus measures how quickly the gas expands.", exampleZh: "这套实验装置测量气体膨胀的速度。",
+    art: "实验员通过带刻度的活塞观察气体膨胀", id: 71,
+  },
+  {
+    word: "reflect", ipa: "/rɪˈflekt/", pos: "v.", meaning: "反射；反映；深思", tier: "C",
+    phrase: "reflect light", phraseZh: "反射光线",
+    example: "The angled mirrors reflect light onto the ceiling.", exampleZh: "倾斜的镜子把光线反射到天花板上。",
+    art: "倾斜的镜子将光束反射到天花板", id: 72,
+  },
+  {
+    word: "magnify", ipa: "/ˈmæɡnɪfaɪ/", pos: "v.", meaning: "放大；夸大", tier: "R",
+    phrase: "magnify an image", phraseZh: "放大图像",
+    example: "This instrument can magnify an image of a leaf.", exampleZh: "这台仪器可以放大叶片的图像。",
+    art: "放大镜下的叶脉变得清晰可见", id: 73,
+  },
+  {
+    word: "transmit", ipa: "/trænzˈmɪt/", pos: "v.", meaning: "传送；传播", tier: "R",
+    phrase: "transmit a signal", phraseZh: "传送信号",
+    example: "The towers transmit a signal across the valley.", exampleZh: "这些塔把信号传过山谷。",
+    art: "两座通信塔之间传播着信号波", id: 74,
+  },
+  {
+    word: "tilt", ipa: "/tɪlt/", pos: "v. / n.", meaning: "倾斜；倾斜角度", tier: "C",
+    phrase: "tilt to one side", phraseZh: "向一侧倾斜",
+    example: "The extra weight made the tray tilt to one side.", exampleZh: "增加的重量使托盘向一侧倾斜。",
+    art: "托盘一端加了重物后向下倾斜", id: 75,
+  },
+  {
+    word: "beam", ipa: "/biːm/", pos: "n.", meaning: "光束", tier: "C",
+    phrase: "a beam of light", phraseZh: "一束光",
+    example: "A narrow beam of light cut through the fog.", exampleZh: "一束狭窄的光穿透浓雾。",
+    art: "灯塔的一束光穿过海面上的雾", id: 76,
+  },
+  {
+    word: "lever", ipa: "/ˈliːvə(r)/", pos: "n.", meaning: "杠杆；操纵杆", tier: "R",
+    phrase: "use a lever", phraseZh: "使用杠杆",
+    example: "We used a lever to lift the heavy stone.", exampleZh: "我们用杠杆抬起了那块重石。",
+    art: "长杆抵着支点，撬起另一端的巨石", id: 77,
+  },
+  {
+    word: "spectrum", ipa: "/ˈspektrəm/", pos: "n.", meaning: "光谱；范围", tier: "SSR",
+    phrase: "the visible spectrum", phraseZh: "可见光谱",
+    example: "A prism splits white light into a spectrum of colors.", exampleZh: "棱镜将白光分解为一道彩色光谱。",
+    art: "三棱镜把白光分解为彩虹色光带", id: 78,
+  },
+];
+
+const alternatePrints = {
+  7: { title: "夜拨书款", art: "夜间预算会议上，图书馆员接到购书拨款" },
+  8: { title: "隧道深处", art: "工人从隧道深处向外架设木梁" },
+  10: { title: "雨后破土", art: "雨后幼芽从路面裂缝里冒出来" },
+  12: { title: "灯照石阶", art: "从小巷尽头回望灯笼照亮的石阶" },
+};
+
+function cardImage(card, lazy = true, alternate = false) {
+  if (!card.art) return '<span class="card-art placeholder" aria-hidden="true"><span class="tiny-star"></span></span>';
+  const name = String(card.id).padStart(2, "0");
+  const print = alternate && alternatePrints[card.id];
+  const artwork = `card-${name}${print ? "-alt" : ""}`;
+  const image = `<img class="card-art" src="assets/${artwork}.webp" alt="${print ? print.art : card.art}"${lazy ? ' loading="lazy"' : ""} width="360" height="360">`;
+  return !print && [63, 67, 68].includes(card.id)
+    ? `<picture class="moving-print"><source media="(prefers-reduced-motion: no-preference)" srcset="assets/card-${name}-motion.webp">${image}</picture>` : image;
+}

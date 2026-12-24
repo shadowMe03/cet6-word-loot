@@ -1,0 +1,157 @@
+/* The night desk */
+#profile {--mint:#8de4d1;--sky:#94caff;--lav:#c0b3ff;--edge:#394875;padding:24px 0 8px;font-variant-numeric:tabular-nums}
+#profile button {touch-action:manipulation}
+#study-pass,.log-paper,.medal-tile {background:linear-gradient(125deg,#1b2546,#131b35);border-radius:12px;border:1px solid var(--edge)}
+#study-pass {overflow:hidden;box-shadow:0 10px 40px #07091645;border-color:#536497}
+.pass-scene {padding:clamp(24px,3vw,40px);min-height:clamp(230px,24vw,325px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,#060c29a6,transparent 50%),url("assets/study-night.webp") center 58%/cover no-repeat}
+.pass-kicker {display:flex;align-items:center;gap:10px;letter-spacing:.16em;font:bold 14px var(--mono);color:var(--gold)}
+.pass-kicker .tiny-star{width:11px;height:11px}
+.pass-kicker i{width:26px;border-top:1px solid #f5d78c99}
+.pass-scene h2{font-size:clamp(32px,4vw,52px);color:#fff6e1;letter-spacing:.04em;line-height:1.24;margin:13px 0 22px;text-shadow:0 3px #27234e,0 4px 20px #090d22}
+.badge-link {background:#121831e8;color:#fff2c7;border:1px solid #d7b16e99;padding:5px 12px 5px 5px;border-radius:6px;display:flex;align-items:center;gap:12px;font-size:15px}
+.badge-link img{width:40px;height:40px;border-radius:3px}
+.badge-link b{margin-left:6px;color:var(--gold);font-family:var(--mono)}
+.pass-stats,.report-numbers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:21px 0;border-top:1px solid #516293;background:linear-gradient(110deg,#222e54,#192345)}
+.pass-stats>div,.report-numbers>div{display:grid;gap:5px;justify-items:center;border-left:1px solid #3b4870}
+#profile :is(.pass-stats,.report-numbers)>div:first-child{border-left:0}
+.pass-stats span,.report-numbers span{font-size:14px;color:#dae4ff}
+.pass-stats b,.report-numbers b{font:bold clamp(24px,2.65vw,33px)/1.2 var(--mono);color:#fff5d9}
+.pass-stats>div:nth-child(-n+2) b:after{content:" 天";font-size:14px;color:var(--gold)}
+.pass-stats>div:nth-child(3) b,.report-numbers>div:last-child b{color:var(--mint)}
+.pass-stats>div:nth-child(4) b{color:var(--lav)}
+.pass-stats small,.log-explain,.log-legend,#log-report details,.log-end,.log-head small,.medal-tile p,.report-period,.log-route p{color:var(--muted);font-size:14px;line-height:1.65;font-weight:400}
+.pass-stats small{font-size:13px}
+.log-columns{display:grid;grid-template-columns: .94fr 1.06fr;gap:18px;margin:18px 0}
+.log-paper{padding:clamp(18px,2vw,28px);min-width:0}
+.log-head,.log-legend,.rate-row>div:first-child,.log-route,.log-end{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.log-head h2{font-size:21px;letter-spacing:.035em}
+.log-head h2:before {content:"";display:inline-block;width:4px;border-radius:1px;height:17px;background:var(--gold);box-shadow:0 0 12px #ffda8138;margin-right:10px}
+.log-back,.log-date button,.pass-filter button,.medal-tile button,.log-word{background:#263354;color:#cbd9ff;border:1px solid #435682;padding:6px 12px;font-size:14px;line-height:1.4;border-radius:5px}
+.log-date{margin:14px 0 10px}
+.log-date b {font-size:17px}
+.log-date button{font:22px/1 var(--mono);width:34px;height:34px;padding:0}
+.log-date button:disabled{opacity:.34}
+#profile button:is(.log-back,.log-date button,.badge-link,.log-word,.medal-tile button,.log-grid button):enabled:hover{border-color:var(--gold);color:#ffefbd}
+.log-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:1fr;gap:6px;min-height:274px;flex:1}
+#log-month {display:flex;flex-direction:column}
+.log-grid span{align-self:center;text-align:center;font-size:14px;color:#aabade}
+.log-grid button{border:1px solid #344673;border-radius:5px;padding:0;color:#e6edff;font:bold 15px var(--mono);min-height:34px}
+.lit-0{background:#202c4f}
+.lit-1{background:#244877}
+.lit-2{background:#25637b}
+.lit-3{background:#258179}
+.lit-4{background:#85e4c3}
+.log-grid .lit-4{color:#101f32}
+.log-grid button:disabled{background:#141b33;color:#74819f;border-color:transparent}
+.log-grid button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:#ffdc89;background:#473b40}
+.log-grid button[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.log-legend{margin-top:17px;font-size:13px}
+.log-legend span,.pass-filter,.medal-progress,.log-words{display:flex;align-items:center;gap:5px}
+.log-legend i{width:12px;height:12px;border-radius:2px}
+.pass-filter{padding:3px;border:1px solid #37476c;border-radius:7px;background:#10172d;gap:2px}
+.pass-filter button{background:transparent;border-color:transparent;font-weight:550;padding:5px 10px;color:#bac9e8;white-space:nowrap}
+.pass-filter button:hover{color:#fff}
+.pass-filter button[aria-pressed=true],.medal-tile button[aria-pressed=true]{color:#ffe199;background:#423743;border-color:#896a4f}
+.report-period{margin:11px 0}
+.report-numbers{grid-template-columns:repeat(3,1fr);border-radius:7px;background:#0f1933ba;border:1px solid #34446c;padding:14px 0}
+.report-numbers b{font-size:26px}
+.report-numbers small{display:none}
+.rate-row {--bar:var(--sky);margin:18px 0;font-size:15px}
+.rate-row.lilac {--bar:var(--lav)}
+.rate-row.mint {--bar:var(--mint)}
+.rate-row small{margin-left:auto;color:#c2cdeb;font-size:14px}
+.rate-row strong {text-align:right;font:700 17px var(--mono);color:var(--bar);min-width:52px}
+.rate-track{height:7px;border-radius:2px;background:#0a1128;margin-top:8px;overflow:hidden}
+.rate-track i{display:block;height:100%;background:var(--bar)}
+#log-report summary {cursor:pointer;color:var(--sky);margin-top:6px}
+#log-report details p{margin-top:6px}
+.log-route{margin-top:12px;gap:15px}
+.log-route>div{flex:1 1 250px}
+.log-words{margin-top:10px;gap:8px;flex-wrap:wrap}
+.log-word{display:grid;text-align:left;min-width:96px;gap:2px}
+.log-word b{font-size:16px;color:#fff0c7}
+.log-word small{color:#c8d3ec}
+#medals{padding-top:28px;scroll-margin:4px}
+#medals .log-explain{margin:8px 0 16px}
+.medal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.medal-tile{padding:16px 12px;display:flex;align-items:center;gap:14px}
+.medal-art{position:relative;width:clamp(56px,5.8vw,74px);flex:none;border-radius:50%;padding:3px;border:2px solid #5a688e;background:#131d37}
+.medal-art img{height:auto;border-radius:50%;filter:saturate(.38) brightness(.76)}
+.unlocked .medal-art img{filter:none}
+.unlocked .medal-art{border-color:#ffda84;box-shadow:0 0 13px #fdb35c24}
+.medal-art i{position:absolute;right:-2px;bottom:-4px;background:#ffe09a;color:#91601c;border-radius:50%;font:normal 16px/20px serif;width:20px;text-align:center}
+.medal-tile h3{font-size:17px}
+.medal-tile p{font-size:13px;margin:3px 0 8px}
+.medal-tile>div+div{min-width:0;flex:1}
+.medal-tile button{padding:5px 11px;font-size:13px}
+.medal-progress{height:30px;gap:8px}
+.medal-progress progress{min-width:20px;width:50px;flex:1;accent-color:#8bd5cb;height:7px}
+.medal-progress small{font:13px var(--mono);white-space:nowrap;color:#c8d5fb}
+.medal-tile.worn{background:linear-gradient(115deg,#493644,#232443);border-color:#d5ac62}
+.log-end{justify-content:center;margin:26px 0}
+@media(max-width:1160px){
+ .medal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .header-inner nav .nav-btn{padding-inline:8px;gap:5px}
+ .history-prefix{display:none}
+}
+@media(max-width:1000px){
+ .header-inner nav .nav-btn{font-size:14px;padding-inline:6px}
+ .log-columns{gap:12px;grid-template-columns:1fr 1fr}
+ .pass-stats small{font-size:12px}
+ .pass-filter button {padding-inline:7px;font-size:13px}
+ .log-head h2{font-size:18px}
+ .medal-tile{gap:9px}
+}
+@media(max-width:880px){
+ .header-inner nav .px{display:none}
+ .pass-stats{grid-template-columns:repeat(3,1fr);row-gap:18px}
+ .pass-stats>div:nth-child(4){border:0}
+ .medal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .log-columns{grid-template-columns:1fr;margin:12px 0}
+ .log-grid{min-height:0;grid-auto-rows:38px}
+ .pass-scene{min-height:210px;background-position:54% 50%}
+}
+@media(max-width:680px){
+ #profile{padding-top:14px}
+ .header-inner nav .nav-btn{flex:1;padding-inline:2px}
+ .pass-scene{background:linear-gradient(90deg,#0c102bf5,#0c102bac 21%,transparent 55%),url("assets/study-night.webp") 57% 50%/cover;min-height:190px;padding:14px}
+ .pass-scene h2{font-size:clamp(21px,5vw,30px);margin:12px 0 22px;text-shadow:0 3px #15192d,0 0 10px #05081b}
+ .pass-kicker{font-size:12px;gap:6px;letter-spacing:.07em}
+ .pass-kicker i{width:12px}
+ .badge-link{font-size:12px;gap:5px;padding:4px 7px 4px 4px}
+ .badge-link b{margin-left:2px}
+ .badge-link img{width:27px;height:27px}
+ .pass-stats{padding:14px 0;row-gap:15px}
+ .pass-stats>div{gap:2px}
+ .pass-stats b,.report-numbers b{font-size:22px}
+ .pass-stats span,.report-numbers span,.log-legend{font-size:13px}
+ .log-paper{padding:16px 13px}
+ .log-grid{gap:5px}
+ .log-head h2:before{height:14px;margin-right:6px}
+ .log-head{gap:8px}
+ .log-route .pixel-btn{width:100%}
+ .medal-grid{gap:9px}
+ .medal-tile{text-align:center;flex-direction:column;padding:13px 6px}
+ .medal-art{width:70px}
+ .medal-tile h3{font-size:16px}
+ .medal-tile p{font-size:12px}
+ .medal-tile button{min-height:34px}
+ .medal-progress {justify-content:center}
+ .medal-progress small{font-size:12px}
+ .medal-progress progress{max-width:44px}
+ .log-end{text-align:center}
+}
+@media(max-width:390px){
+ .pass-filter button{padding:5px}
+ .log-head h2{font-size:16px}
+ .pass-stats small{font-size:11px}
+ .pass-scene{min-height:166px}
+ .log-grid{grid-auto-rows:34px}
+ .log-date b{font-size:15px}
+}
+#profile {scroll-margin-top:110px}
+.nav-btn.new-medal {position:relative}
+.nav-btn.new-medal:after{content:"";display:block;position:absolute;right:3%;top:16%;height:7px;width:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 8px #ffc76c}
+.award-earned,.earned-print button.award-earned {color:#ffe195;grid-column:1/-1}
+#profile .log-grid button[aria-pressed=true]:not(.lit-0){box-shadow:inset 0 0 0 1px var(--gold),inset 0 -5px #72daba}
+@media(min-width:881px){.pass-scene{background-position:center 37%}}

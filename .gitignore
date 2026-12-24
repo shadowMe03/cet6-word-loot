@@ -1,0 +1,10 @@
+.openai/
+.env*
+*.pem
+*.key
+WordLoot-*.json
+node_modules/
+*.log
+*.zip
+*.tar.gz
+.DS_Store

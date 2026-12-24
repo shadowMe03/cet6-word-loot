@@ -1,0 +1,101 @@
+/* The back reads as a pocket dictionary. Only the illustrated sense has a flag. */
+.word-card .face.back {
+  padding:15px 16px 10px;
+  --note:#88e5e2;
+  --soft-line: #91a5e536;
+  cursor:auto;
+  color:#f1f4ff;
+  line-height:1.45
+}
+.back :is(button,summary,select) { cursor:pointer }
+.back .note-head { display:flex; align-items:center; gap:9px; margin-bottom:12px }
+.note-title { flex:1; min-width:0 }
+.note-word,.note-accent,.note-line,.back h4,.note-line button { display:flex; align-items:center }
+.note-word { gap:9px }
+.note-word h3 { font:700 32px/1.08 Georgia,serif; letter-spacing:-.026em; color:#fff; min-width:0; overflow-wrap:anywhere }
+.note-word h3.long { font-size:clamp(20px,5.4vw,24px) }
+.note-word h3.longest { font-size:clamp(17px,4.65vw,20px) }
+.word-card .note-word .card-icon-btn { padding:0; width:34px; min-height:34px; border-color:#6dc5d055; background:#6dc5d01a; color:var(--note); border-radius:50% }
+.note-word .card-icon-btn .px { width:18px; height:18px; color:inherit }
+.back .picture-return { width:70px; height:70px; position:relative; padding:0; border-radius:6px; border:1px solid #a5b4dc80; overflow:hidden; box-shadow:0 2px 0 #080f22; align-self:flex-start }
+.word-card .picture-return :is(img.card-art,picture.moving-print) { display:block; width:100%; height:100%; object-fit:cover; image-rendering:pixelated }
+.picture-return span { display:flex; align-items:center; justify-content:center; position:absolute; bottom:0; width:100%; gap:4px; background:#080f22cc; color:white; font-size:12px; line-height:21px }
+.picture-return span .px { width:13px;height:13px;color:#fff }
+.note-accent { margin-top:4px; flex-wrap:wrap; gap:3px 8px; color:#bfcbe9 }
+.note-accent .word-ipa { font:15px/1.36 system-ui,sans-serif; margin:0 }
+.note-accent .accent-choice span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+.note-accent .accent-choice select { padding:2px 3px; min-height:29px; color:#d2dcf9; background:#242f50; border:1px solid #59698d; font:13px/1.4 system-ui,sans-serif }
+.note-accent .voice-source { font-size:12px }
+.primary-gloss,.other-gloss { display:flex; align-items:baseline; gap:8px }
+.primary-gloss { padding:8px 10px; color:#e6fffa; background:linear-gradient(95deg,#275456bd,#233d4b96); border-radius:4px; box-shadow:inset 3px 0 var(--note) }
+.primary-gloss strong { font-size:16px; line-height:1.55 }
+.sense-flag { flex:none; background:var(--note); color:#0b3039; padding:2px 5px; font-size:12px; font-weight:800; border-radius:3px; white-space:nowrap }
+.back .sense-list i { flex:none; color:#b5c3e4; font:600 14px/1.45 Georgia,serif; font-style:italic }
+.back .primary-gloss i { color:var(--note); font-size:16px }
+.other-gloss { padding:5px 6px 0 10px; color:#d3ddf6; font-size:14px; line-height:1.6 }
+.other-gloss i { min-width:30px }
+.back .full-gloss { margin-top:6px; padding-inline:4px }
+.back :is(.inflections,.full-gloss) summary { display:flex; align-items:center; justify-content:space-between; list-style:none; gap:6px; font-size:13px; font-weight:650; line-height:32px; color:#c6d3f4 }
+.back summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+.back summary::-webkit-details-marker { display:none }
+.back :is(.inflections,.full-gloss) summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); margin:0 5px 4px 0 }
+.back :is(.inflections,.full-gloss)[open] summary::after { transform:rotate(225deg); margin:4px 5px 0 0 }
+.example-note { position:relative; margin:12px 0; padding:8px 12px 12px; background:linear-gradient(110deg,#2c3860,#1b274d); border:1px solid #4c5e90; border-radius:7px; box-shadow:0 2px 0 #080e2044 }
+.back h4 { font-size:13px; font-weight:700; color:#c3d3ff; margin:0; line-height:1.6; gap:6px }
+.note-line { gap:7px; flex-wrap:wrap }
+.note-line h4 { margin-right:auto }
+.note-line h4::before { content:"“"; font:700 30px/13px Georgia,serif; height:10px; padding-top:5px; color:#94afff }
+.note-line button { font-size:12px; font-weight:500; line-height:1.35; min-height:31px; border-radius:5px; gap:4px; color:#c3cfee; background:transparent; padding:3px; border:1px solid transparent }
+.note-line [data-say] { background:#0e193485; color:#ffe29a; border-color:#e9ba5b55; padding-inline:8px }
+.note-line .px { color:inherit; width:14px; height:14px }
+.example-note [lang="en"] { margin:5px 0 0; color:#fbfbff; font:500 18px/1.45 Georgia,"Times New Roman",serif }
+.example-note mark { color:var(--gold-light); font-weight:700; background:linear-gradient(transparent 64%,#f1b74a40 64%); border-bottom:1px solid #f9c953ab }
+.example-note .sentence-zh { font-size:14px; color:#c7d3f6; margin-top:5px; line-height:1.6 }
+.back .phrase-bank h4 .px { width:15px; height:15px; color:#b5c7ff }
+.phrase-pair { display:flex; align-items:baseline; flex-wrap:wrap; gap:1px 12px; justify-content:space-between; margin-top:4px; line-height:1.45 }
+.phrase-pair span[lang] { color:#fafbff; font-size:15px; font-weight:560 }
+.phrase-pair span:last-child { font-size:14px; color:#c4cee9 }
+.phrase-pair span:first-child::before { content:""; display:inline-block; width:5px; height:5px; background:#92aceb; margin:0 10px 3px 3px; transform:rotate(45deg) }
+.inflections { margin-top:8px; border-top:1px solid var(--soft-line) }
+.inflections dl { margin:0 0 4px; display:flex; flex-wrap:wrap; gap:5px }
+.inflections dl div { display:flex; align-items:baseline; gap:6px; border-radius:5px; background:#253051; padding:5px 8px }
+.inflections dt { font-size:12px; color:#becbea }
+.inflections dd { font:500 14px/1.4 system-ui,sans-serif; margin:0; color:#fff }
+.back .mastery-panel { margin-top:8px; padding-top:10px; border-top:1px solid var(--soft-line) }
+.back .stamp-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
+.back .stamp-row>span:last-child { grid-column:auto }
+.back .stamp-row>*:is(button,span) { display:flex; justify-content:center; align-items:center; line-height:1.5; padding:7px 0; font-size:13px }
+.back .mastery-next .text-btn { color:var(--gold-light); background:#ffda8110; border:1px solid #f7cc7459; padding:5px 12px; border-radius:4px }
+.notes-meta { border-top:1px dashed var(--soft-line); margin-top:10px; padding-top:8px }
+.notes-meta .edition-ribbon { margin:0; font-size:13px; color:#c5d0e8; justify-content:space-between }
+.notes-meta .edition-ribbon small { font-size:12px }
+.notes-meta .edition-ribbon::after { content:none }
+.notes-meta .rating-line { margin:4px 0 0; font-size:12px }
+.back .word-actions { margin-top:2px; font-size:13px; min-height:27px }
+.back .word-actions .text-btn { font-size:13px; color:#b9c9ef; padding-inline:0 }
+@media(max-width:460px) {
+ .word-card .face.back { padding:12px 12px 8px }
+ .back .note-head { gap:7px; margin-bottom:9px }
+ .note-word h3 { font-size:clamp(23px,7.2vw,30px) }
+ .note-accent { gap:2px 6px }
+ .note-accent .word-ipa { font-size:14px }
+ .back .picture-return { width:64px; height:64px }
+ .example-note { padding:6px 10px 10px; margin-block:10px }
+ .example-note [lang="en"] { font-size:17px }
+}
+@media(max-width:365px) {
+ .back .picture-return { width:53px; height:60px }
+ .note-word { gap:5px }
+ .back .stamp-row>*:is(button,span) { font-size:12px }
+ .primary-gloss { gap:6px; padding:7px 8px }
+ .other-gloss { padding-left:5px }
+ .note-line { gap:3px }
+ .note-line button[data-say] { padding-inline:4px }
+ .back .note-line h4 { font-size:12px }
+ .back .note-line h4::before { display:none }
+}
+
+.back .other-reading { color:#94ded7; margin-right:4px; font:14px/1.5 system-ui,sans-serif }
+.back .spelling-note { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; color:#b5c3e4; padding:5px 6px 0 10px; font-size:13px }
+.back .spelling-note b { color:var(--note); font-size:15px }
+.back .spelling-note span { font-size:12px }
