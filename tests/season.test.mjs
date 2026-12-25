@@ -44,19 +44,20 @@ test('flip speaks US once per new card, respects off and preserves manual Britis
   const app=script('app');
   const fn=(start,end)=>app.slice(app.indexOf('function '+start+'('),app.indexOf(end,app.indexOf('function '+start+'(')));
   const played=[];
-  const scope=vm.createContext({URL,played});
+  const scope=vm.createContext({URL,played,document:{querySelectorAll:()=>[]}});
   vm.runInContext(`
     const location={href:'https://example.org/index.html'};
     const state={pending:{visible:0,summary:false}}, pack={id:5,pulls:[1,2,3]};
-    const cards=new Map([[1,{id:1}],[2,{id:2}],[3,{id:3}]]);
+    const cards=new Map([1116,625,965].map(id=>[id,{id}]));
     const button={dataset:{say:1}};
     const revealDialog={open:true,querySelector:q=>q==='[data-say]'?button:null};
     const pronunciation={play(){played.push(this.src);return Promise.resolve()},pause(){}};
     function activePack(){return pack}
-    function renderReveal(){button.dataset.say=state.pending.visible}
+    function renderReveal(){button.dataset.say=[0,1116,625,965][state.pending.visible]}
     function saveState(){} function revealCue(){}
     function stopEffect(){}
     let autoUS=true,pronunciationAccent='gb',playRequest=0;
+    ${script('voice-index')}
     ${fn('advanceReveal','function dismissReveal')}
     ${fn('stopPronunciation','function wordVoiceLabel')}
     ${fn('playPronunciation','document.addEventListener')}
@@ -64,7 +65,7 @@ test('flip speaks US once per new card, respects off and preserves manual Britis
     autoUS=false;advanceReveal(5,2);playPronunciation(button);
     autoUS=true;advanceReveal(5,3);
   `,scope);
-  assert.deepEqual(played.map(url=>url.split('/audio/')[1]),['us/1-word.mp3','us/2-word.mp3','gb/3-word.mp3']);
+  assert.deepEqual(played.map(url=>url.split('/audio/')[1]),['us/1116-human.mp3','us/625-human.mp3','gb/965-human.mp3']);
 });
 
 test('15 packs have valid art, previews, selectable items and no rating mismatches',()=>{

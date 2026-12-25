@@ -554,19 +554,33 @@ function toggleFavorite(button) {
   if (!byId("album").hidden) renderAlbum();
 }
 
+const networkVoice = byId("network-voice");
+networkVoice.checked = preferNetwork;
+networkVoice.addEventListener("change", () => {
+  preferNetwork = networkVoice.checked;
+  rememberPreference("cet6-network-voice", preferNetwork ? "on" : "off");
+  offlineUntil = 0;
+  selectAccent(pronunciationAccent);
+  announce(preferNetwork ? "仅在缺少随站真人录音时，联网获取读音。" : "已切换为仅使用本站音频。");
+});
+
 let playRequest = 0;
 
 function stopPronunciation() {
   playRequest += 1;
+  cancelVoiceTransfer();
+  pronunciation.onerror = null;
   pronunciation.pause();
 }
 
-function wordVoiceLabel(id) {
+function wordVoiceLabel(id, alternate = false) {
+  if (alternate && alternateVoiceIds.has(id)) return "合成语音";
+  if (preferNetwork && onlineClips[pronunciationAccent][id]) return "联网真人 · 本地备用";
   return humanWordClips[pronunciationAccent].has(id) ? "真人录音" : "合成语音";
 }
 
-function accentPicker(id, manual = false) {
-  const source = id ? `<span class="voice-source" data-word-voice="${id}">${wordVoiceLabel(id)}</span>` : "";
+function accentPicker(id, manual = false, alternate = false) {
+  const source = id ? `<span class="voice-source" data-word-voice="${id}" data-alternate="${Number(alternate)}">${wordVoiceLabel(id, alternate)}</span>` : "";
   return `<label class="accent-choice"><span>${manual ? "手动发音" : "口音"}</span>
     <select data-pronunciation-accent aria-label="朗读口音">
       <option value="us"${pronunciationAccent === "us" ? " selected" : ""}>美式</option>
@@ -587,7 +601,7 @@ function selectAccent(accent){
   rememberPreference("cet6-pronunciation-accent", pronunciationAccent);
   for (const select of document.querySelectorAll("[data-pronunciation-accent]")) select.value = pronunciationAccent;
   for (const label of document.querySelectorAll("[data-word-voice]")) {
-    label.textContent = wordVoiceLabel(Number(label.dataset.wordVoice));
+    label.textContent = wordVoiceLabel(Number(label.dataset.wordVoice), label.dataset.alternate === "1");
   }
 }
 
@@ -602,18 +616,50 @@ function playPronunciation(button, accent = pronunciationAccent) {
     delete button.dataset.playLabel;
   }
   let kind = ["example", "extended", "sense"].includes(button.dataset.audio) ? button.dataset.audio : "word";
-  if (kind === "word" && button.dataset.edition === "1" && [1361,2430,2440,2686,4359].includes(card.id)) kind="alternate";
-  const url = new URL(`assets/audio/${accent}/${card.id}-${kind}.mp3`, location.href).href;
-  if (pronunciation.src !== url) pronunciation.src = url;
-  else pronunciation.currentTime = 0;
-  pronunciation.play().catch((error) => {
-    if (error.name === "AbortError" || request !== playRequest) return;
-    if(!button.dataset.listenAccent){
-      button.dataset.playLabel = button.textContent;
-      button.textContent = "重试播放";
+  if (kind === "word" && button.dataset.edition === "1" && alternateVoiceIds.has(card.id)) kind="alternate";
+  // Only the new headword recordings have a separate original Piper file.
+  const remote = preferNetwork && kind === "word" && onlineClips[accent][card.id];
+  const hasBackup = remote || (kind === "word" && extraHumanClips[accent].has(card.id));
+  function showSource(value) {
+    if (!hasBackup || accent !== pronunciationAccent) return;
+    for (const label of document.querySelectorAll(`[data-word-voice="${card.id}"]`)) {
+      if (label.dataset?.alternate === "1" && alternateVoiceIds.has(card.id)) continue;
+      label.textContent = value;
     }
-    announce("发音播放失败，请再试一次。");
-  });
+  }
+  function playClip(suffix, objectURL) {
+    const url = objectURL || new URL(`assets/audio/${accent}/${card.id}-${suffix}.mp3`, location.href).href;
+    let failed = false;
+    function fail(error) {
+      // A media error may also reject play(). Handle it once and never revive a stopped request.
+      if (failed || request !== playRequest || error?.name === "AbortError") return;
+      failed = true;
+      pronunciation.onerror = null;
+      if (suffix === "human" && error?.name !== "NotAllowedError") {
+        announce("真人录音暂不可用，已切换到同口音合成语音。");
+        playClip("word");
+        return;
+      }
+      if (!button.dataset.listenAccent) {
+        button.dataset.playLabel = button.textContent;
+        button.textContent = "重试播放";
+      }
+      announce("发音播放失败，请再试一次。");
+    }
+    showSource(suffix === "human" ? "真人录音" : "合成语音（备用）");
+    if (pronunciation.src !== url || pronunciation.error) pronunciation.src = url;
+    else pronunciation.currentTime = 0;
+    pronunciation.onerror = () => { if (pronunciation.error) fail(pronunciation.error); };
+    pronunciation.play().catch(fail);
+  }
+  if (remote) {
+    showSource("加载真人录音…");
+    getRecording(remote).then(url => {
+      if (request === playRequest) playClip("human", url);
+    }, () => {
+      if (request === playRequest) playClip("word");
+    });
+  } else playClip(hasBackup ? "human" : kind);
 }
 
 document.addEventListener("click", (event) => {

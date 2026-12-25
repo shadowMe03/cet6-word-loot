@@ -277,7 +277,7 @@ function studyNotes(card,alternate,manual) {
     </div>
     <button type="button" data-flip aria-label="返回正面" class="picture-return">${cardImage(card,true,alternate)}<span>${ico("switch")} 正面</span></button>
   </div>
-  <div class="sample-row">${examStrip(card)}<span class="voice-source" data-word-voice="${card.id}">${typeof wordVoiceLabel==="function"?wordVoiceLabel(card.id):""}</span></div>
+  <div class="sample-row">${examStrip(card)}<span class="voice-source" data-word-voice="${card.id}" data-alternate="${Number(card.audio==="sense")}">${typeof wordVoiceLabel==="function"?wordVoiceLabel(card.id,card.audio==="sense"):""}</span></div>
   ${meaningsPanel(card)}
   ${spellingNote(card)}
   ${sceneNote(card)}

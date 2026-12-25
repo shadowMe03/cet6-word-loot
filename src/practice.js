@@ -281,7 +281,7 @@ function practicePrompt(card, mode, alternate = false, item = contextItem(card))
   if (mode === "listen") {
     return `<p class="question-line">听发音，写下这个词。</p>${listeningClue(card)}
       <p><button type="button" class="pixel-btn secondary" data-say="${card.id}" data-audio="word" data-edition="${card.audio==="sense"?1:0}">播放发音</button></p>
-      <div class="audio-options">${accentPicker(card.id)}</div>`;
+      <div class="audio-options">${accentPicker(card.id,false,card.audio==="sense")}</div>`;
   }
   return scenePanel(card,alternate,item);
 }
